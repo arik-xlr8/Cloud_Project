@@ -1,5 +1,10 @@
 ## Phase 4A update
 
+## Final academic trigger audit — December 9, 2026
+
+`ci.yml` runs on pull requests and pushes to main. `cloud-plan.yml` runs on same-repository pull requests or manual dispatch behind its environment gate. `cloud-deploy.yml` has **only `workflow_dispatch`**, and the successful real release run also records that event. A merge does not automatically deploy. PR checks/plans and actual OIDC release are verified; the official merge-triggered delivery portion remains unmet. No workflow trigger or security control was changed during documentation preparation.
+
+
 [public verification summary](../README.md#verification-and-evidence) completed controlled infrastructure provisioning: 36 new Terraform objects, prior 14 preserved, both application drift plans clean. Azure account management uses pinned AzAPI 2.14 alongside AzureRM 5.16/AzureAD 3.10; AWS remains 6.75. Five roots/17 infrastructure tests pass. Phase 4B initialized the existing administrator/HMAC and published Angular. Phase 5 verified protected OIDC plan/apply/publish delivery; neither initialization was repeated.
 
 # CI/CD and OIDC implementation
