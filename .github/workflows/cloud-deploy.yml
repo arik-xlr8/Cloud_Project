@@ -39,7 +39,21 @@ env:
 jobs:
   quality:
     if: inputs.activate && vars.CLOUD_DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' && inputs.approved_commit == github.sha
-    uses: ./.github/workflows/ci.yml
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Require successful main CI for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          APPROVED_COMMIT: ${{ inputs.approved_commit }}
+        run: |
+          gh api --method GET "repos/$GH_REPO/actions/workflows/ci.yml/runs" \
+            -f head_sha="$APPROVED_COMMIT" -f event=push -f status=success \
+            --jq '.workflow_runs | any(.head_branch == "main" and .conclusion == "success")' \
+            | grep -qx true
   infrastructure:
     needs: quality
     environment: production-infrastructure
