@@ -1,3 +1,4 @@
+import { AnalyticsService } from './analytics.service';
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpEventType } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -9,6 +10,7 @@ import { EntraService } from './entra.service';
 @Injectable({providedIn:'root'})
 export class ApiService {
   private http=inject(HttpClient);
+  private analytics=inject(AnalyticsService);
   private router=inject(Router);
   private config=inject(RUNTIME_CONFIG);
   private entra=inject(EntraService);
@@ -48,7 +50,7 @@ export class ApiService {
   async microsoftLogin():Promise<User>{const token=await this.entra.popup();await this.csrf();const headers=(await this.headers(true)).set('Authorization','Bearer '+token).set('X-CSRF-Token',this.token);const s=await firstValueFrom(this.http.post<Session>(this.url('/auth/entra/session'),{},{headers,withCredentials:!this.memorySession}));this.accept(s);await this.csrf();return s.user;}
   async linkMicrosoft(password:string):Promise<void>{const accessToken=await this.entra.popup();await this.send('POST','/auth/reauthenticate',{password});await this.send('POST','/auth/link-entra',{accessToken});}
   async logout():Promise<void>{try{await this.send('POST','/auth/logout',{});}finally{this.clear();await this.router.navigateByUrl('/login');}}
-  clear():void{this.access='';this.renewal='';this.accessExpires=0;this.authMethod='local';this.entra.clear();this.user.set(null);this.unread.set(0);this.patients.set({});this.revision=-1;this.token='';this.ready=true;this.workspaceReady=false;}
+  clear():void{this.analytics.consent(false);this.access='';this.renewal='';this.accessExpires=0;this.authMethod='local';this.entra.clear();this.user.set(null);this.unread.set(0);this.patients.set({});this.revision=-1;this.token='';this.ready=true;this.workspaceReady=false;}
   async initializeWorkspace():Promise<void>{if(this.workspaceReady||this.user()?.role!=='Orthodontist'||this.user()?.mustChangePassword)return;await this.send('POST','/preferences/initialize',{});this.workspaceReady=true;}
   async get<T>(path:string):Promise<T>{try{return await firstValueFrom(this.http.get<T>(this.url(path),{headers:await this.headers(),withCredentials:!this.memorySession}));}catch(e){this.handleUnauthorized(e,path);throw e;}}
   async all<T>(path:string):Promise<T[]>{const items:T[]=[];let cursor:string|null=null;do{const q:string=cursor?`${path}${path.includes('?')?'&':'?'}cursor=${encodeURIComponent(cursor)}`:path;const page:Page<T>=await this.get<Page<T>>(q);items.push(...page.items);cursor=page.nextCursor;}while(cursor);return items;}

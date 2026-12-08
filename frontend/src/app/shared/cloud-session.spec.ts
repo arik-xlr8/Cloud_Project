@@ -4,6 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter } from '@angular/router';
 import { describe,it,expect,vi } from 'vitest';
 import { ApiService } from './api.service';
+import { AnalyticsService } from './analytics.service';
 import { EntraService } from './entra.service';
 import { RUNTIME_CONFIG,validateConfig } from './runtime-config';
 async function settle(){for(let i=0;i<12;i++)await Promise.resolve();}
@@ -26,5 +27,14 @@ describe('Provider URL memory sessions',()=>{
   });
   it('rejects non-HTTPS or path-containing runtime API origins',()=>{
     expect(()=>validateConfig({apiOrigin:'http://api.example',transport:'bearer'})).toThrow();expect(()=>validateConfig({apiOrigin:'https://api.example/path',transport:'cookie'})).toThrow();
+  });
+  it('revokes analytics consent when the authenticated session is cleared',()=>{
+    const {api,http}=setup();
+    const analytics=TestBed.inject(AnalyticsService);
+    const revoke=vi.spyOn(analytics,'consent');
+    api.clear();
+    expect(revoke).toHaveBeenCalledExactlyOnceWith(false);
+    expect(analytics.enabled()).toBe(false);
+    http.verify();
   });
 });

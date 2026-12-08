@@ -46,7 +46,9 @@ describe('Aggregate analytics consent boundary', () => {
   it('withdrawal destroys the tag context and discards queued actions', () => {
     setup().consent(true); analytics.record('dashboard_opened');
     const frame = document.getElementById('tf-analytics') as HTMLIFrameElement;
+    const tagWindow = frame.contentWindow as unknown as Record<string, unknown>;
     analytics.consent(false);
+    expect(tagWindow['ga-disable-G-SYNTHETIC']).toBe(true);
     analytics.record('dashboard_opened');
     window.dispatchEvent(new MessageEvent('message',{data:'tf-analytics-ready',source:frame.contentWindow}));
     expect(document.getElementById('tf-analytics')).toBeNull();

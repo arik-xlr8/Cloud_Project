@@ -23,6 +23,10 @@ export class AnalyticsService {
     if (!this.enabled()) {
       this.pending = 0;
       this.ready = false;
+      if (this.frame?.contentWindow && this.id) {
+        // Stop unload/engagement sends before destroying Google's execution context.
+        (this.frame.contentWindow as unknown as Record<string, unknown>)['ga-disable-' + this.id] = true;
+      }
       this.frame?.remove();
       this.frame = undefined;
       for (const cookie of document.cookie.split(';')) {
