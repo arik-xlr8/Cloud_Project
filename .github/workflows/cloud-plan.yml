@@ -18,17 +18,17 @@ jobs:
       id-token: write
     env:
       CLOUD_PLAN_ENABLED: ${{ vars.CLOUD_PLAN_ENABLED }}
-      ARM_CLIENT_ID: ${{ vars.AZURE_PLAN_CLIENT_ID }}
-      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
-      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      ARM_CLIENT_ID: ${{ secrets.AZURE_PLAN_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       PROJECT_SUFFIX: ${{ vars.PROJECT_SUFFIX }}
-      APPLICATION_OWNER_OBJECT_ID: ${{ vars.APPLICATION_OWNER_OBJECT_ID }}
+      APPLICATION_OWNER_OBJECT_ID: ${{ secrets.APPLICATION_OWNER_OBJECT_ID }}
       OIDC_SUBJECT_PREFIX: ${{ vars.OIDC_SUBJECT_PREFIX }}
       AZURE_STATE_RESOURCE_GROUP: ${{ vars.AZURE_STATE_RESOURCE_GROUP }}
       AZURE_STATE_ACCOUNT: ${{ vars.AZURE_STATE_ACCOUNT }}
       AWS_STATE_BUCKET: ${{ vars.AWS_STATE_BUCKET }}
-      AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
-      AWS_RUNTIME_BOUNDARY_ARN: ${{ vars.AWS_RUNTIME_BOUNDARY_ARN }}
+      AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+      AWS_RUNTIME_BOUNDARY_ARN: ${{ secrets.AWS_RUNTIME_BOUNDARY_ARN }}
       CUSTOM_FRONTEND_ORIGIN: ${{ vars.CUSTOM_FRONTEND_ORIGIN }}
       CUSTOM_API_DOMAIN: ${{ vars.CUSTOM_API_DOMAIN }}
       ENABLE_CERTIFICATE: ${{ vars.ENABLE_CERTIFICATE || 'false' }}
@@ -56,11 +56,15 @@ jobs:
           subscription-id: ${{ env.ARM_SUBSCRIPTION_ID }}
       - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
         with:
-          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
           aws-region: eu-north-1
-          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          allowed-account-ids: ${{ secrets.AWS_ACCOUNT_ID }}
           role-duration-seconds: 900
           mask-aws-account-id: true
+      - name: Verify actual temporary workload identities
+        env:
+          EXPECTED_AWS_ROLE_ARN: ${{ secrets.AWS_PLAN_ROLE_ARN }}
+        run: python3 scripts/verify-oidc.py
       - name: Read-only plans, private review files and change digest
         run: python3 scripts/cloud-ci.py plan
       # Never upload raw plan/state as a public repository artifact.
