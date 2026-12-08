@@ -1,24 +1,24 @@
 # Requirements traceability
 
-Phase 4A provisioned approved Alternative B; Phase 4B published Angular and verified the actual authenticated AWS workflow. **Creation/configuration, application functionality and end-to-end demonstration remain separate milestones.** Cloud VERIFIED below applies only to the named live checks. F1/Cosmos are retired; Phase 5 is authorized and in progress. [Current Turkish report](PHASE_5_VERIFICATION.md).
+Phase 4A provisioned approved Alternative B; Phase 4B published Angular and verified the actual authenticated AWS workflow. **Creation/configuration, application functionality and end-to-end demonstration remain separate milestones.** Cloud VERIFIED below applies only to the named live checks. F1/Cosmos are retired; Phase 5 is VERIFIED for the named delivery/analytics checks, and Phase 6 is not authorized. [Current Turkish report](PHASE_5_VERIFICATION.md).
 
 Status vocabulary: **NOT STARTED** = no implementation; **SCAFFOLDED** = boundary only; **IMPLEMENTED** = executable code/configuration exists; **VERIFIED** = the stated test/real evidence passed. Local and cloud evidence are separate.
 
 | Mandatory criterion | Current implementation | Local evidence/status | Real cloud evidence and remaining work |
 | --- | --- | --- | --- |
 | 1. Two communicating clouds | Azure Blob Angular -> AWS HTTP API/.NET Lambda | IMPLEMENTED; public runtime configuration and cross-origin client tested | VERIFIED: actual Azure page login and signed browser upload use AWS; exact-origin CORS passed |
-| 2. Browser frontend | Existing Turkish Angular product, mobile routes/theme, static bridge | VERIFIED locally; 39 unit and 20 browser tests | VERIFIED: 26 published assets match SHA-256; desktop/mobile Chromium render and routes passed; physical iPhone Safari pending |
+| 2. Browser frontend | Existing Turkish Angular product, mobile routes/theme, static bridge | VERIFIED locally; latest CI has 56 unit and 20 browser tests | VERIFIED: latest 27 published assets match SHA-256; desktop/mobile Chromium render and routes passed; physical iPhone Safari pending |
 | 3. Backend API | Existing ASP.NET .NET 10 with real AWS HTTP API v2 adapter | VERIFIED locally; backend integration/transport tests | VERIFIED: actual authenticated operations, role/session revocation/refresh replay controls; 70-call sample / 15,066 ms billed API duration |
 | 4. Persistent database | DynamoDB production adapter; SQLite development | VERIFIED against official local emulator including concurrency and failure injection | VERIFIED: real patient survives new session; strong count, idempotency, stale ETag and owner isolation passed; simultaneous appointment races pending |
 | 5. Event-triggered serverless | Separate .NET S3 ObjectCreated handler | VERIFIED locally with genuine event envelope and duplicate/content/deletion tests | VERIFIED: genuine browser upload triggers processor; ready row, private thumbnail and CloudWatch invocation observed; live duplicate/delete races pending |
 | 6. Private object storage | Versioned private S3 and constrained direct POST/private GET | IMPLEMENTED, SDK policy and fake-object tests VERIFIED | VERIFIED: signed POST 204, original/thumbnail links 200, unsigned objects 403, foreign owner 404 |
 | 7. Managed secrets | Secrets Manager HMAC, SSM encrypted Data Protection keys | IMPLEMENTED; key replacement and secret-rotation substitutes VERIFIED | HMAC initialization complete and version preserved; actual upload signing/processor validation passed without operator reading secret; SSM replacement/decrypt pending |
 | 8. Entra sign-in/backend validation | MSAL PKCE, explicit links, JWT plus bound persistent session | IMPLEMENTED; real RSA claim/security/revocation tests VERIFIED locally | VERIFIED: owner explicitly linked existing admin, actual Microsoft login maps same appUserId; token/session binding, role limits, renewal and logout passed 14 live checks; physical Safari and broader scenarios pending |
-| 9. GA4 custom event | Direct GA4; consent-gated allowlisted app_action/dashboard_opened; aggregate shared identifiers | VERIFIED: 10 focused analytics/session tests; actual Google payload inspected with transmission aborted | Stream configured; owner confirms Enhanced Measurement/automatic events off. Live deployment and Realtime ingestion pending |
-| 10. Terraform/remote state | Azure/AWS application + bootstrap roots, optional edge root | Five schema validations / 17 tests VERIFIED; four remote states and actual provisioning cloud VERIFIED | 36 actual additions, original 14 preserved, locking and final no-drift VERIFIED; broader future deployment still gated |
-| 11. OIDC CI/CD | Quality, protected read-only plan, reviewed main apply and separate publishing jobs | IMPLEMENTED and authorized; GitHub quality CI passed | Three protected environments and scoped identities created; actual Azure/AWS OIDC plan-role login VERIFIED; complete PR/main plans and release pending |
+| 9. GA4 custom event | Direct GA4; consent-gated allowlisted app_action/dashboard_opened; aggregate shared identifiers | VERIFIED: 10 focused analytics/session tests; actual Google payload inspected with transmission aborted | VERIFIED: live Google request HTTP 204; exact Measurement ID/event/consent and privacy payload passed 10 checks. Owner confirms Realtime app_action/action=dashboard_opened and disabled Enhanced Measurement/automatic measurements |
+| 10. Terraform/remote state | Azure/AWS application + bootstrap roots, optional edge root | Five schema validations / 17 tests VERIFIED; four remote states and actual provisioning cloud VERIFIED | Phase 4A: 36 additions and original 14 preserved. Phase 5: 36 OIDC/permission additions, all prior 50 resource IDs and four state lineages preserved; locked apply and post-release zero-drift VERIFIED |
+| 11. OIDC CI/CD | Quality, protected read-only plan, reviewed main apply and separate publishing jobs | IMPLEMENTED and authorized; GitHub quality CI passed | VERIFIED: actual Azure/AWS plan/apply/publisher OIDC identities, protected PR/main plans, exact-digest locked apply and main publication; 20 IAM denial simulations. Live rollback demonstration remains open |
 
-All eleven criteria have concrete implementation. Phase 4B adds real publication, local/Microsoft login, persistence, private upload and event-processing evidence; it does not claim eleven complete cloud demonstrations. Actual Entra has now been demonstrated; GA4 remains mandatory and requires its own genuine evidence.
+All eleven criteria now have the named real cloud evidence above. Phase 4B demonstrated authenticated application behavior; Phase 5 added real GA4 ingestion and protected delivery. This does not close the separate full acceptance, physical-browser, recovery and handover scenarios.
 
 | Additional requirement | Current status |
 | --- | --- |
@@ -30,7 +30,7 @@ All eleven criteria have concrete implementation. Phase 4B adds real publication
 
 ## Tooth Fairy product-to-design coverage
 
-All stories below are approved scope with a completed Phase 1 design. **Phase 2.5 clinical/local-auth/admin implementations are locally VERIFIED by their suites and screenshots. Phase 3C added cloud adapters; Phase 4B verified the selected authenticated workflow listed above. Full clinical cloud acceptance, GA4, screen-reader and actual browser-zoom validation remain open.** “Design complete” never means that an endpoint or screen exists. Full scenarios: [acceptance criteria](ACCEPTANCE_CRITERIA.md); next scope boundary: [roadmap](PROJECT_ROADMAP.md).
+All stories below are approved scope with a completed Phase 1 design. **Phase 2.5 clinical/local-auth/admin implementations are locally VERIFIED by their suites and screenshots. Phase 3C added cloud adapters; Phase 4B verified the selected authenticated workflow listed above. Full clinical cloud acceptance, screen-reader and actual browser-zoom validation remain open; Phase 5 separately verified GA4 ingestion.** “Design complete” never means that an endpoint or screen exists. Full scenarios: [acceptance criteria](ACCEPTANCE_CRITERIA.md); next scope boundary: [roadmap](PROJECT_ROADMAP.md).
 
 | Story | Product rules | Data/API/UI design | Acceptance coverage |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ Shared design references: [requirements](PRODUCT_REQUIREMENTS.md), [data model a
 | 2H | Bounded private files, actual decoding/thumbnails, tombstones | VERIFIED locally: AttachmentTests, BoundaryTests, upload/restart browser flow |
 | 2I | Full workflow, responsive screenshots, quality gates and reports | See exact results and remaining manual limits in [Phase 2 report](PHASE_2_VERIFICATION.md) |
 
-The [acceptance matrix](ACCEPTANCE_CRITERIA.md#phase-2-local-execution-matrix) classifies each scenario separately. A local PASSED entry never certifies a C/cloud variant. Course criteria 1/5/6/7/8/9/10/11 still need genuine authorized cloud evidence; the complete university project is not declared complete.
+The [acceptance matrix](ACCEPTANCE_CRITERIA.md#phase-2-local-execution-matrix) classifies each scenario separately. A local PASSED entry never certifies a C/cloud variant. The historical local evidence below is supplemented by the named Phase 4B/5 live checks in the current matrix above; the complete university project is not declared complete.
 
 ## Historical Phase 2.5 evidence
 

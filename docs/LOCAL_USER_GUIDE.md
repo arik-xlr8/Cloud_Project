@@ -100,4 +100,4 @@ npm.cmd --prefix frontend test
 npm.cmd --prefix frontend run test:e2e
 ```
 
-See [Phase 2.5 verification report](PHASE_2_5_VERIFICATION.md), [security implementation](AUTHENTICATION_SECURITY.md) and [acceptance matrix](ACCEPTANCE_CRITERIA.md). Cloud authentication, Cosmos, S3/Lambda, GA4, remote state and OIDC deployment remain future work.
+See [Phase 2.5 verification report](PHASE_2_5_VERIFICATION.md), [security implementation](AUTHENTICATION_SECURITY.md) and [acceptance matrix](ACCEPTANCE_CRITERIA.md). This guide describes the local product. Subsequent [Phase 4B](PHASE_4B_VERIFICATION.md) and [Phase 5](PHASE_5_VERIFICATION.md) reports record real cloud workflows: sign-in, DynamoDB, private S3, Lambda, remote state, GA4 and OIDC delivery. Cosmos is retired.
