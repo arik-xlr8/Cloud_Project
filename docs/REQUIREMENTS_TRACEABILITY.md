@@ -1,6 +1,6 @@
 # Requirements traceability
 
-Phase 4A provisioned approved Alternative B; Phase 4B published Angular and verified the actual authenticated AWS workflow. **Creation/configuration, application functionality and end-to-end demonstration remain separate milestones.** Cloud VERIFIED below applies only to the named live checks. F1/Cosmos are retired; Phase 5 remains unapproved. [Current Turkish report](PHASE_4B_VERIFICATION.md).
+Phase 4A provisioned approved Alternative B; Phase 4B published Angular and verified the actual authenticated AWS workflow. **Creation/configuration, application functionality and end-to-end demonstration remain separate milestones.** Cloud VERIFIED below applies only to the named live checks. F1/Cosmos are retired; Phase 5 is authorized and in progress. [Current Turkish report](PHASE_5_VERIFICATION.md).
 
 Status vocabulary: **NOT STARTED** = no implementation; **SCAFFOLDED** = boundary only; **IMPLEMENTED** = executable code/configuration exists; **VERIFIED** = the stated test/real evidence passed. Local and cloud evidence are separate.
 
@@ -14,9 +14,9 @@ Status vocabulary: **NOT STARTED** = no implementation; **SCAFFOLDED** = boundar
 | 6. Private object storage | Versioned private S3 and constrained direct POST/private GET | IMPLEMENTED, SDK policy and fake-object tests VERIFIED | VERIFIED: signed POST 204, original/thumbnail links 200, unsigned objects 403, foreign owner 404 |
 | 7. Managed secrets | Secrets Manager HMAC, SSM encrypted Data Protection keys | IMPLEMENTED; key replacement and secret-rotation substitutes VERIFIED | HMAC initialization complete and version preserved; actual upload signing/processor validation passed without operator reading secret; SSM replacement/decrypt pending |
 | 8. Entra sign-in/backend validation | MSAL PKCE, explicit links, JWT plus bound persistent session | IMPLEMENTED; real RSA claim/security/revocation tests VERIFIED locally | VERIFIED: owner explicitly linked existing admin, actual Microsoft login maps same appUserId; token/session binding, role limits, renewal and logout passed 14 live checks; physical Safari and broader scenarios pending |
-| 9. GA4 custom event | Consent-gated sanitized file_upload_completed wrapper | IMPLEMENTED; queued-payload unit test VERIFIED | Property/stream, Enhanced Measurement off, network inspection and DebugView |
+| 9. GA4 custom event | Direct GA4; consent-gated allowlisted app_action/dashboard_opened; aggregate shared identifiers | VERIFIED: 10 focused analytics/session tests; actual Google payload inspected with transmission aborted | Stream configured; owner confirms Enhanced Measurement/automatic events off. Live deployment and Realtime ingestion pending |
 | 10. Terraform/remote state | Azure/AWS application + bootstrap roots, optional edge root | Five schema validations / 17 tests VERIFIED; four remote states and actual provisioning cloud VERIFIED | 36 actual additions, original 14 preserved, locking and final no-drift VERIFIED; broader future deployment still gated |
-| 11. OIDC CI/CD | Quality, trusted plan, reviewed main apply and separate publishing jobs | IMPLEMENTED, disabled; actionlint/local commands VERIFIED | Protected environments/runner, actual Azure/AWS OIDC PR/main runs |
+| 11. OIDC CI/CD | Quality, protected read-only plan, reviewed main apply and separate publishing jobs | IMPLEMENTED and authorized; GitHub quality CI passed | Three protected environments and scoped identities created; actual Azure/AWS OIDC plan-role login VERIFIED; complete PR/main plans and release pending |
 
 All eleven criteria have concrete implementation. Phase 4B adds real publication, local/Microsoft login, persistence, private upload and event-processing evidence; it does not claim eleven complete cloud demonstrations. Actual Entra has now been demonstrated; GA4 remains mandatory and requires its own genuine evidence.
 
@@ -24,7 +24,7 @@ All eleven criteria have concrete implementation. Phase 4B adds real publication
 | --- | --- |
 | Existing USD 5 alerts | Rechecked after provisioning, preserved; delivery not exercised |
 | Low gross cost | Model 0.614257/7 days and 1.930470/30 days with reserve; burst caveat in cost report |
-| Source/IaC/workflows published | NOT STARTED; no commit/push authorized |
+| Source/IaC/workflows published | VERIFIED: audited source published to public GitHub; protected main and PR #1; no credentials/state/private plans published |
 | Synthetic-only demonstration/video | Real synthetic cloud workflow VERIFIED; demonstration video not recorded |
 | Security/privacy/cleanup | Implemented local controls and documented limits; cleanup requires separate authorization |
 

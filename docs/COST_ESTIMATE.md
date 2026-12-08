@@ -1,5 +1,9 @@
 # Cost estimate: Phase 4A, December 8, 2026
 
+## Phase 5 delivery additions
+
+OIDC federation, scoped IAM/Entra identities and GA4 Standard add no new paid hosting SKU. The public repository uses standard hosted quality runners and a disposable owner-hosted cloud runner; no paid runner or always-on VM was provisioned. Existing storage, request and deployment operations remain metered and covered only by the limited verification reserve. The modeled totals remain **USD 0.614257 / 7 days** and **USD 1.930470 / 30 days**, subject to the workload and burst limits below; these are not measured invoices. Sources checked December 8: [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage), [AWS IAM/STS pricing](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html), [Google Analytics Standard](https://marketingplatform.google.com/about/analytics/).
+
 All figures are modeled gross USD before tax, promotional credits and free usage offsets. They are not invoices. Phase 4A provisioned the approved metered serverless/storage infrastructure; the gross model remains unchanged after live price revalidation. The prior USD 1.26 proposal is superseded by dedicated Azure Blob hosting, actual transaction/index/authentication overhead and explicit egress assumptions.
 
 Run `python scripts/estimate-serverless-costs.py` to reproduce the model. The existing approval envelope stays **USD 1 per 7 days / USD 2 per 30 days**; USD 5 budget alerts are unchanged and are not a hard spending cap.

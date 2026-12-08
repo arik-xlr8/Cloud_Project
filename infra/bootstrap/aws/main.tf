@@ -103,7 +103,7 @@ resource "aws_iam_role_policy" "plan" {
     Version = "2012-10-17"
     Statement = [
       { Effect = "Allow", Action = ["s3:GetBucket*", "s3:GetEncryptionConfiguration", "s3:GetLifecycleConfiguration", "s3:GetReplicationConfiguration", "s3:ListBucket"], Resource = "arn:aws:s3:::${local.app_bucket}" },
-      { Effect = "Allow", Action = ["lambda:GetFunction", "lambda:GetFunctionConfiguration", "lambda:GetPolicy", "lambda:ListTags", "lambda:ListVersionsByFunction", "lambda:GetFunctionConcurrency", "lambda:GetFunctionEventInvokeConfig"], Resource = "arn:aws:lambda:eu-north-1:${var.aws_account_id}:function:${local.prefix}-*" },
+      { Effect = "Allow", Action = ["lambda:GetFunction", "lambda:GetFunctionConfiguration", "lambda:GetFunctionCodeSigningConfig", "lambda:GetPolicy", "lambda:ListTags", "lambda:ListVersionsByFunction", "lambda:GetFunctionConcurrency", "lambda:GetFunctionEventInvokeConfig"], Resource = "arn:aws:lambda:eu-north-1:${var.aws_account_id}:function:${local.prefix}-*" },
       { Effect = "Allow", Action = ["iam:GetRole", "iam:GetRolePolicy", "iam:ListRolePolicies", "iam:ListAttachedRolePolicies"], Resource = "arn:aws:iam::${var.aws_account_id}:role/tooth-fairy/runtime/${local.prefix}-*" },
       { Effect = "Allow", Action = ["secretsmanager:DescribeSecret", "secretsmanager:GetResourcePolicy"], Resource = "arn:aws:secretsmanager:eu-north-1:${var.aws_account_id}:secret:${local.prefix}-*" },
       { Effect = "Allow", Action = ["apigateway:GET"], Resource = "arn:aws:apigateway:eu-north-1::/apis*" },

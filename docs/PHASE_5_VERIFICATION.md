@@ -21,6 +21,7 @@
 - Appstate container için üç ayrı state erişim rol ataması eklendi; mevcut iki AWS runtime rolüne izin sınırı bağlandı. Eski state firewall kuralları korundu.
 - Kaynak yayınlandı; main PR ve başarılı quality/plan kontrolleriyle korunuyor. [PR #1](https://github.com/arik-xlr8/Cloud_Project/pull/1) için [kalite CI](https://github.com/arik-xlr8/Cloud_Project/actions/runs/47957551009) başarılı. İlk CI'deki Linux provider checksum eksikleri sürüm değiştirmeden tamamlandı.
 - Gerçek Actions OIDC/PR planı ve main dağıtımı doğrulamaları devam ediyor. İlk iki plan girişimi buluta girişten önce geçici runner'ın .NET kurulum dizini ve eksik zip bağımlılığında durdu; runner düzeltildi. Phase 5 tamamlandı denmez.
+- [Üçüncü plan çalışması](https://github.com/arik-xlr8/Cloud_Project/actions/runs/47958698992) gerçek Azure/AWS OIDC girişini ve beklenen hesap/rol kimliğini doğruladı; Azure planı sıfır değişiklik. AWS yenilemesinde eksik `lambda:GetFunctionCodeSigningConfig` okuma yetkisi görüldü. [Sabitlenmiş sağlayıcı kaynağı](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/internal/service/lambda/function.go) bu çağrıyı gerektiriyor; yalnız proje Lambda kapsamındaki metadata politikaları düzeltildi.
 
 ## Yayın güvenliği
 
