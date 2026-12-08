@@ -11,8 +11,8 @@ Phase 4A infrastructure is complete. **The administrator initialization blocker 
 | HMAC and strong initial admin | Completed; preserve both, never rerun initialization or retrieve the HMAC value |
 | Orthodontist account | Created by authenticated Administrator after authorized UI publication; strong new temporary password and forced change |
 | DNS/domain | Deferred; Cloudflare is authoritative, owner has Hostinger only; no root/email/nameserver changes |
-| GitHub environments/runner/OIDC | Phase 5; three scoped identities, protected environments and trusted connectivity first |
-| GA4 | Separately authorized property/stream and consent; automatic measurement disabled and actual payload evidence |
+| GitHub environments/runner/OIDC | Phase 5 VERIFIED; separate plan/apply/publish identities, protected environments, one-job trusted runner; future jobs need a fresh runner |
+| GA4 | Phase 5 VERIFIED: actual Google HTTP 204 and owner-confirmed Realtime event; explicit consent and automatic-measurement restrictions retained |
 
 ## Phase 4B: administrator initialization resolved
 
@@ -48,14 +48,14 @@ Private verification artifacts for this correction are in `.cache/phase3b/phase4
 ## Authentication activation and account linking
 
 1. Administrator and HMAC initialization are complete; preserve both. SSM already contains one Standard SecureString created by API startup; do not replace/delete it. Actual sign-in verification is recorded separately from initialization in the Phase 4B report.
-2. Angular is published with actual API `https://b92jhrmo4d.execute-api.eu-north-1.amazonaws.com`, real Entra IDs from Terraform and frontend origin `https://tfweb720a0b85.z16.web.core.windows.net`. Public runtime config selects **bearer**, never persistent browser tokens; backend cookie origins remain empty. The static auth bridge URI is already registered. GA4 remains disabled pending separate setup.
+2. Angular is published with actual API `https://b92jhrmo4d.execute-api.eu-north-1.amazonaws.com`, real Entra IDs from Terraform and frontend origin `https://tfweb720a0b85.z16.web.core.windows.net`. Public runtime config selects **bearer**, never persistent browser tokens; backend cookie origins remain empty. The static auth bridge URI is already registered. GA4 is configured under Phase 5 approval; collection remains disabled until explicit per-load user consent and a subsequent allowlisted action.
 3. Log in as the strong Administrator and verify clinical 403 separation. Create an Orthodontist through the existing admin UI with an owner-approved name and a strong new temporary password. Deliver it privately, not through source/chat/logs, and change it at first sign-in. Never import the local SQLite/account database.
 4. The account owner supplies recent password proof in Settings and explicitly selects the Microsoft identity to link; this is supported for both Administrator and Orthodontist accounts. **The "Microsoft hesabı → Mevcut şifre" field requires the Tooth Fairy application password. The Microsoft password belongs only in Microsoft's own popup.** The first live linking attempt failed this application-password check because the owner entered the Microsoft password; no password reset or security change is required. Tenant/object identity maps to the existing internal account; email is not a linking key. If tenant consent blocks the delegated scope, the owner reviews only this app's `access_as_user` consent in Entra; do not grant unrelated Graph permissions.
 5. Actual Administrator Microsoft login, backend token validation, bound app session, renewal, role separation and logout passed 14 live checks in Chromium. Local-auth reset/change/disable/replay coverage is described separately in the Phase 4B report. Physical iPhone Safari popup/renewal remains pending. Clinical access requires the existing account/role/owner guards; no anonymous activation endpoint or authentication bypass exists.
 
-## Future OIDC and domain exceptions
+## Verified OIDC and future domain exceptions
 
-The public GitHub repository's immutable owner/repo IDs match private configuration. Before Phase 5, verify required reviewers (and whether a second reviewer is needed with prevent-self-review), explicit main restrictions, no admin bypass, separate plan/apply/deploy identities/state scopes, runtime permissions boundary and a trusted runner within the existing state firewall. Keep untrusted PR jobs on an isolated unprivileged runner; do not run unreviewed PR code on a persistent trusted runner. Real workflow execution remains disabled.
+Phase 5 verified the public repository's immutable subject, required environment reviews, main restrictions, separate plan/apply/publisher identities and state scopes, runtime permissions boundary and actual PR/main release. Owner self-review is allowed in this single-owner repository; independent two-person approval is not claimed. Preserve the existing state firewall and use a fresh isolated one-job trusted runner for each cloud job. Keep unreviewed PR code away from cloud credentials. Future deployment remains explicitly gated by exact commit and reviewed digest. [Current evidence](PHASE_5_VERIFICATION.md).
 
 Provider HTTPS does not need custom DNS. Optional ACM/Cloudflare/Hostinger instructions in [STATIC_FRONTEND_DEPLOYMENT.md](STATIC_FRONTEND_DEPLOYMENT.md) remain future-only. No authoritative DNS access recovery, nameserver change, token creation or purchase was performed.
 

@@ -1,4 +1,8 @@
-# Cloud account readiness: Phase 4A
+# Cloud account readiness
+
+Current Phase 5 evidence: existing administrator/HMAC preserved, Angular and real AWS/Entra flows verified, protected Azure/AWS OIDC release and GA4 ingestion verified. Four state lineages/prior IDs are preserved; current managed count is 86. [Current report](PHASE_5_VERIFICATION.md). Billing/account credits below are the historical Phase 4A observation, not newly measured balances. Phase 6 remains unauthorized.
+
+## Historical Phase 4A readiness
 
 Verified December 8, 2026 (Europe/Istanbul). Read-only preflight was followed by the owner's explicitly authorized inspected application plans. [Complete evidence](PHASE_4A_VERIFICATION.md).
 
@@ -22,4 +26,4 @@ Private states, identifiers, raw plans and account evidence remain under the res
 
 `Test-TerraformAuthentication.ps1 -EvidenceDirectory .cache/<private-phase>/auth` provides data-source-only probes. Native browser credentials worked; credential_process was not needed. Never export credentials into logs or create permanent keys. Azure resource provider registration remained `none` in Terraform; no new registration was necessary.
 
-Remaining gates are Phase 4B account/HMAC initialization, Angular publication, real Entra/Safari/persistence/event/cost tests, and Phase 5 protected OIDC execution. Optional custom-domain access and GA4 evidence remain separate. F1/Cosmos are retired; no additional quota request is approved.
+At this historical snapshot, remaining gates were Phase 4B account/HMAC initialization, Angular publication, real Entra/Safari/persistence/event/cost tests, and Phase 5 protected OIDC execution. Optional custom-domain access and GA4 evidence remain separate. F1/Cosmos are retired; no additional quota request is approved.

@@ -1,6 +1,6 @@
 ## Phase 4A update
 
-[Phase 4A](PHASE_4A_VERIFICATION.md) completed controlled infrastructure provisioning: 36 new Terraform objects, prior 14 preserved, both application drift plans clean. Azure account management uses pinned AzAPI 2.14 alongside AzureRM 5.16/AzureAD 3.10; AWS remains 6.75. Five roots/17 infrastructure tests pass. Angular/account/HMAC initialization is Phase 4B; actual OIDC execution remains Phase 5 and disabled. Earlier phase descriptions below do not authorize repeating bootstrap/provisioning.
+[Phase 4A](PHASE_4A_VERIFICATION.md) completed controlled infrastructure provisioning: 36 new Terraform objects, prior 14 preserved, both application drift plans clean. Azure account management uses pinned AzAPI 2.14 alongside AzureRM 5.16/AzureAD 3.10; AWS remains 6.75. Five roots/17 infrastructure tests pass. Phase 4B completed initialization and Angular publication; Phase 5 verified real Azure/AWS OIDC plan/apply/publish execution and GA4 ingestion. Phase 6 remains unauthorized. Earlier phase descriptions below do not authorize repeating bootstrap/provisioning.
 
 # Toolchain and compatibility
 

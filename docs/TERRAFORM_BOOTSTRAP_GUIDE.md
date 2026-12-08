@@ -1,6 +1,10 @@
 # Terraform bootstrap and state runbook
 
-## Phase 3C current boundary
+## Current preservation boundary
+
+Phase 4A provisioned the approved application; Phase 4B initialized/published it; Phase 5 added reviewed OIDC/state permissions and verified protected delivery. All four existing state lineages and prior resource IDs remain preserved, with 86 managed objects and zero post-release application drift. Do not rerun bootstrap, migrate state or repeat initialization. [Current evidence](PHASE_5_VERIFICATION.md). Phase 6 and deletion remain unauthorized. The phase-specific inventory/serials below are historical snapshots, not current provisioning instructions.
+
+## Historical Phase 3C boundary
 
 Alternative B is locally implemented; no application provisioning/deployment/DNS change is authorized. All F1 attempts remain prohibited. Current evidence and superseding cloud design: [Phase 3C report](PHASE_3C_VERIFICATION.md), [architecture](ARCHITECTURE.md), [next sequence](CLOUD_DEPLOYMENT_PLAN.md). Earlier phase-specific descriptions below remain historical context and cannot authorize a retired resource or action.
 

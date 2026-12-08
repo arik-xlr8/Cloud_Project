@@ -55,7 +55,7 @@ Yirmi IAM politika simülasyonu veri/secret erişimini, CI trust değiştirmeyi,
 - HMAC sürüm eşlemesi ve son değişiklik zamanı aynı; değeri okunmadı, secret veya yönetici yeniden başlatılmadı. Mevcut iki AWS runtime rolüne izin sınırı bağlandı.
 - 10 ilgili analitik/oturum testi, başarılı CI'daki 56 frontend testinin alt kümesidir; sayıya ikinci kez eklenmez. Belge kapanışı için ek uygulama değişikliği veya yerel tam test tekrarı yapılmadı.
 - Son yayın adayı: **291 dosya, 0 varsayılan-kural Gitleaks bulgusu, 0 özel hesap metadata eşleşmesi, 0 hassas yol**; beş Terraform lock dosyası dahil. Yayınlanan Git geçmişinde de varsayılan-kural taraması temiz. Bu, ignored çalışma alanında secret bulunmadığı iddiası değildir.
-- Belge kapanışı: 256 yerel bağlantı kontrol edildi, 0 kırık bağlantı; whitespace kontrolü temiz. Public belge PR'si mevcut zorunlu quality/plan kapılarını kullanır.
+- Belge kapanışı: 263 yerel bağlantı kontrol edildi, 0 kırık bağlantı; whitespace kontrolü temiz. Public belge PR'si mevcut zorunlu quality/plan kapılarını kullanır.
 - State, ham planlar, runtime kimlikleri ve ayrıntılı kanıtlar yalnız özel `.cache/phase5/` altında; public GitHub'a gönderilmedi. Önceki public giriş dosyaları geri alma için korundu; hash'li eski dosyalar silinmedi. Canlı rollback uygulanmadı.
 
 ## Maliyet ve kapanış
