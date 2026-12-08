@@ -1,8 +1,8 @@
 # Tooth Fairy product requirements
 
-Phase 3C platform update: the approved product/UI below is preserved. Azure Blob and AWS .NET Lambda/DynamoDB replace the retired F1/Cosmos infrastructure proposal; see [current architecture](ARCHITECTURE.md) and [verification](PHASE_3C_VERIFICATION.md). No application cloud deployment is claimed.
+Phase 3C platform update: the approved product/UI below is preserved. Azure Blob and AWS .NET Lambda/DynamoDB replace the retired F1/Cosmos infrastructure proposal; see [current architecture](ARCHITECTURE.md) and [public verification summary](../README.md#verification-and-evidence). No application cloud deployment is claimed.
 
-Current local baseline: **Phase 2.5, December 7, 2026**. The owner’s Phase 2.5 brief supersedes conflicting Phase 1/2 requirements. Local implementation and verification are recorded in [PHASE_2_5_VERIFICATION.md](PHASE_2_5_VERIFICATION.md); cloud designs below remain proposals, not deployed functionality.
+Current local baseline: **Phase 2.5, December 7, 2026**. The owner’s Phase 2.5 brief supersedes conflicting Phase 1/2 requirements. Local implementation and verification are recorded in [public verification summary](../README.md#verification-and-evidence); cloud designs below remain proposals, not deployed functionality.
 
 ## Purpose, actor and scope
 

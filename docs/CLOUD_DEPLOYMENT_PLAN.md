@@ -1,6 +1,6 @@
 # Cloud deployment status and next gate
 
-**Phase 5 VERIFIED, December 8, 2026; Phase 6 is not authorized.** Phase 4B completed initialization/publication and the named authenticated AWS/Entra checks; Phase 5 completed protected OIDC delivery and real GA4 ingestion. [Current Turkish evidence](PHASE_5_VERIFICATION.md); [preserved Phase 4A evidence](PHASE_4A_VERIFICATION.md). Never rerun bootstrap or either initialization. The table and Phase 4B sequence below preserve earlier provisioning evidence.
+**Phase 5 VERIFIED, December 8, 2026; Phase 6 is not authorized.** Phase 4B completed initialization/publication and the named authenticated AWS/Entra checks; Phase 5 completed protected OIDC delivery and real GA4 ingestion. [public verification summary](../README.md#verification-and-evidence); [public verification summary](../README.md#verification-and-evidence). Never rerun bootstrap or either initialization. The table and Phase 4B sequence below preserve earlier provisioning evidence.
 
 | Completed operation | Actual result |
 | --- | --- |

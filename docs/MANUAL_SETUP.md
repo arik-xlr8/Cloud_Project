@@ -1,6 +1,6 @@
 # Manual setup and remaining owner actions
 
-Phase 4A infrastructure is complete. **The administrator initialization blocker is CLOSED.** On December 8, 2026 the owner confirmed successful initialization with the Turkish username `<owner-admin>`. The subsequent read-only preflight found exactly one user record and the same HMAC secret version/stages as before. Neither initialization was rerun. Phase 4B frontend publication is explicitly authorized and the Angular application is now published. [Phase 4B evidence](PHASE_4B_VERIFICATION.md), [next sequence](CLOUD_DEPLOYMENT_PLAN.md).
+Phase 4A infrastructure is complete. **The administrator initialization blocker is CLOSED.** On December 8, 2026 the owner confirmed successful initialization with the Turkish username `<owner-admin>`. The subsequent read-only preflight found exactly one user record and the same HMAC secret version/stages as before. Neither initialization was rerun. Phase 4B frontend publication is explicitly authorized and the Angular application is now published. [public verification summary](../README.md#verification-and-evidence), [next sequence](CLOUD_DEPLOYMENT_PLAN.md).
 
 | Manual item | Reason and boundary |
 | --- | --- |
@@ -55,7 +55,7 @@ Private verification artifacts for this correction are in `.cache/phase3b/phase4
 
 ## Verified OIDC and future domain exceptions
 
-Phase 5 verified the public repository's immutable subject, required environment reviews, main restrictions, separate plan/apply/publisher identities and state scopes, runtime permissions boundary and actual PR/main release. Owner self-review is allowed in this single-owner repository; independent two-person approval is not claimed. Preserve the existing state firewall and use a fresh isolated one-job trusted runner for each cloud job. Keep unreviewed PR code away from cloud credentials. Future deployment remains explicitly gated by exact commit and reviewed digest. [Current evidence](PHASE_5_VERIFICATION.md).
+Phase 5 verified the public repository's immutable subject, required environment reviews, main restrictions, separate plan/apply/publisher identities and state scopes, runtime permissions boundary and actual PR/main release. Owner self-review is allowed in this single-owner repository; independent two-person approval is not claimed. Preserve the existing state firewall and use a fresh isolated one-job trusted runner for each cloud job. Keep unreviewed PR code away from cloud credentials. Future deployment remains explicitly gated by exact commit and reviewed digest. [public verification summary](../README.md#verification-and-evidence).
 
 Provider HTTPS does not need custom DNS. Optional ACM/Cloudflare/Hostinger instructions in [STATIC_FRONTEND_DEPLOYMENT.md](STATIC_FRONTEND_DEPLOYMENT.md) remain future-only. No authoritative DNS access recovery, nameserver change, token creation or purchase was performed.
 

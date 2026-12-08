@@ -72,3 +72,9 @@ override.tf.json
 *.tmp
 frontend/public/auth-bridge.js
 frontend/public/analytics.js
+# Owner-only phase reports, audits and presentation material
+docs/PHASE_*.md
+docs/DEMO_*.md
+docs/REPOSITORY_SECURITY_AUDIT.md
+docs/CLOUD_ACCOUNT_READINESS.md
+docs/private/

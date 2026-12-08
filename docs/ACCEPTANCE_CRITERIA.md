@@ -1,11 +1,19 @@
 # Tooth Fairy acceptance criteria
 
+## Current final-acceptance disposition
+
+The historical scenario definitions and execution matrix below are retained. Their obsolete BLOCKED/DEFERRED/SUPERSEDED entries are reconciled, by subscenario, in [public verification summary](../README.md#verification-and-evidence). The four current classifications are PASSED, FAILED, OWNER MANUAL VERIFICATION REQUIRED, and NOT APPLICABLE — APPROVED SCOPE REMOVAL.
+
+The focused published back/forward, mobile route and theme follow-up passed 16/16 checks; the earlier inconclusive URL expectation was a test defect. Physical/accessibility acceptance remains open.
+
+Current automated regression: **284 passed**, plus **30 native-console cases**. New actual cloud evidence covers appointment concurrency, clinical persistence, duplicate S3 events and a late upload after a tombstone. Physical Safari, screen-reader/actual zoom and named advanced cloud variants remain unverified. Quotas/F1/Cosmos/old clinical analytics/session/prompt contracts are superseded by explicitly approved alternatives; their removal is not counted as passing an old requirement. A passed local scenario does not certify every cloud variant. Final academic submission remains NO-GO pending the listed owner gates/deliverables.
+
 ## Phase 3C current boundary
 
-Alternative B is locally implemented; no application provisioning/deployment/DNS change is authorized. All F1 attempts remain prohibited. Current evidence and superseding cloud design: [Phase 3C report](PHASE_3C_VERIFICATION.md), [architecture](ARCHITECTURE.md), [next sequence](CLOUD_DEPLOYMENT_PLAN.md). Earlier phase-specific descriptions below remain historical context and cannot authorize a retired resource or action.
+Alternative B is locally implemented; no application provisioning/deployment/DNS change is authorized. All F1 attempts remain prohibited. Current evidence and superseding cloud design: [public verification summary](../README.md#verification-and-evidence), [architecture](ARCHITECTURE.md), [next sequence](CLOUD_DEPLOYMENT_PLAN.md). Earlier phase-specific descriptions below remain historical context and cannot authorize a retired resource or action.
 
 
-Current local baseline: **Phase 2.5, December 7, 2026**. The owner’s Phase 2.5 brief supersedes conflicting Phase 1/2 requirements. Local implementation and verification are recorded in [PHASE_2_5_VERIFICATION.md](PHASE_2_5_VERIFICATION.md); cloud designs below remain proposals, not deployed functionality.
+Current local baseline: **Phase 2.5, December 7, 2026**. The owner’s Phase 2.5 brief supersedes conflicting Phase 1/2 requirements. Local implementation and verification are recorded in [public verification summary](../README.md#verification-and-evidence); cloud designs below remain proposals, not deployed functionality.
 
 These were **planned scenarios in Phase 1**. The original requirements below are preserved. Phase 2 execution statuses and explicit local/cloud scope are recorded in the matrix at the end; the old Phase 1 statements are historical, not current implementation status. `L` = local pure rule/component; `I` = API/browser integration with explicitly synthetic dependencies; `C` = actual authorized cloud deployment. L/I cannot satisfy C. Freeze clocks and use two synthetic ownership identities. Existing Phase 0 tests remain unchanged.
 
@@ -115,13 +123,13 @@ Phases 2 and 2.5 execute local L and synthetic I suites, including local credent
 
 Phase 4 adds provider/security integration; Phase 6 runs C against real authorized resources. Capture scenario ID, expected/actual outcome, timestamp and sanitized evidence. No real patient/contact/photo in fixtures, screenshots or recordings. Manually invoking Lambda, mocking an AWS response or showing a static dashboard is not a substitute for C evidence.
 
-**No Tooth Fairy acceptance scenario above was executed in Phase 1**, including all new patient-warning scenarios. The warning amendment adds planned rules/UI/data/API tests only. Actual regression/document checks are in [PHASE_1_VERIFICATION.md](PHASE_1_VERIFICATION.md).
+**No Tooth Fairy acceptance scenario above was executed in Phase 1**, including all new patient-warning scenarios. The warning amendment adds planned rules/UI/data/API tests only. Actual regression/document checks are in [public verification summary](../README.md#verification-and-evidence).
 
 ## Phase 2 local execution matrix
 
 Executed 2026-12-07, Europe/Istanbul. **PASSED means the implemented local L/I behavior and documented Phase 2 adaptations**, not every cloud variant of the original row. Every C variant remains unverified. DEFERRED TO CLOUD PHASE identifies scenarios whose defining external-provider behavior cannot be exercised here. BLOCKED identifies actual remaining manual assistive-technology/real browser-zoom checks; automated keyboard, accessible labels and responsive layout are not represented as a screen-reader audit. No rows were deleted or renumbered.
 
-Evidence files are under `backend/CloudProject.Api.Tests`, `frontend/src/app`, `tests/e2e`; concrete counts, commands, screenshots, adaptations and limitations are in [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md).
+Evidence files are under `backend/CloudProject.Api.Tests`, `frontend/src/app`, `tests/e2e`; concrete counts, commands, screenshots, adaptations and limitations are in [public verification summary](../README.md#verification-and-evidence).
 
 | ID | Phase 2 result | Actual evidence / scope |
 | --- | --- | --- |
@@ -244,7 +252,7 @@ The Phase 2 matrix is a historical local baseline. Quota rows are explicitly SUP
 | AC-25-11 | Seven required viewport sizes, no page overflow, readable calendar/forms/cards/bottom navigation | Rendered browser assertions and screenshot inspection |
 | AC-25-12 | Clinical owner isolation/admin exclusion, guards, warnings/odontogram/images/persistence unchanged | Full backend regression and browser restart/role/privacy flows |
 
-Actual execution results and unresolved manual acceptance items are listed in the [Phase 2.5 report](PHASE_2_5_VERIFICATION.md). No removed scenario is counted as passed and no simulated viewport is claimed as a physical device.
+Actual execution results and unresolved manual acceptance items are listed in the [public verification summary](../README.md#verification-and-evidence). No removed scenario is counted as passed and no simulated viewport is claimed as a physical device.
 
 
 ## Appointment-workflow follow-up (December 7)

@@ -6,7 +6,7 @@ Cloud authentication adds POST /auth/refresh with {refreshToken}, a five-minute 
 
 Local Entra remains unconfigured unless a cloud configuration is deliberately selected; there is no fake login. Production rejects local persistence and demonstration credentials. Protected owner/filter/revision-bound pagination remains default 25/max 100; DynamoDB materializes scoped projections, not Cosmos continuations.
 
-The detailed clinical tables below retain established product semantics. Current route handlers are authoritative for DTO/status details; some detail ETags are exposed in JSON only. [Authentication](SERVERLESS_AUTHENTICATION.md), [storage](DYNAMODB_MIGRATION.md), [verification](PHASE_3C_VERIFICATION.md).
+The detailed clinical tables below retain established product semantics. Current route handlers are authoritative for DTO/status details; some detail ETags are exposed in JSON only. [Authentication](SERVERLESS_AUTHENTICATION.md), [storage](DYNAMODB_MIGRATION.md), [public verification summary](../README.md#verification-and-evidence).
 
 ## Common protocol and protection
 

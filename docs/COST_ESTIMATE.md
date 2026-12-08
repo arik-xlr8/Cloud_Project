@@ -1,4 +1,20 @@
-# Cost estimate: Phase 4A, December 8, 2026
+# Cost estimates and observations ? December 8, 2026
+
+## Latest read-only observation
+
+December 8, 2026, **02:55:27 UTC / 05:55:27 Istanbul**: Azure project December-MTD ActualCost is **USD 0.0001841 pretax** (posted state usage); AWS account usage **USD 0.0002724**, credit **USD -0.0002724**, available estimated net **USD 0**. No settled invoice or out-of-pocket payment is verified. Both USD 5 alerts and AWS Free Plan ACTIVE are unchanged. Earlier observations below are historical snapshots; use the latest [README cost evidence](../README.md#cost-estimate-and-actual-cost-evidence) for submission.
+
+## Phase 6 actual available observations — December 8, 2026
+
+At **02:22:31 UTC**, Azure Cost Management `ActualCost`/December month-to-date grouped by resource group returned **USD 0.0001345 pretax** for the project state RG; the frontend RG had no posted row. This is accrued provider data, not a claim of free hosting or a settled invoice. Credits and out-of-pocket payment were not independently determined.
+
+AWS Cost Explorer queried Dec 1 inclusive–Dec 9 exclusive, daily `UnblendedCost`, grouped by `RECORD_TYPE` and `SERVICE`: usage **USD 0.0002724** (S3 0.0002424, Secrets Manager 0.0000300), credits **USD -0.0002724**, available net **USD 0**. All eight days have `Estimated=true`; results are account-level and may exclude very recent verification traffic. They are not project-exclusive allocation or proof of zero cash expenditure. Free Plan remains ACTIVE, credit remaining **USD 159.999728**, expiry June 6, 2027; no upgrade was made.
+
+Both existing monthly USD 5 budgets remain configured (Azure four notifications; AWS three). Their displayed monthly actuals were still zero at the earlier budget read; billing/budget timing and rounding differ. Azure's separate annual USD 25 budget shows historical account actual **USD 3.6459202045647405**, which is not the project's spend. Notification delivery and settled invoices were not tested. Budgets are alerts, not spending caps.
+
+The gross model below remains unchanged; available credits do not remove usage charges from the estimate. Genuine cost screenshots still require owner capture, with identifiers hidden. [public verification summary](../README.md#verification-and-evidence), [public verification summary](../README.md#verification-and-evidence). Private raw cost responses stay outside Git.
+
+API definitions: [Azure Cost Management Query](https://learn.microsoft.com/en-us/rest/api/cost-management/query/usage?view=rest-cost-management-2025-03-01), [AWS GetCostAndUsage](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html).
 
 ## Phase 5 delivery additions
 
@@ -46,7 +62,7 @@ Do not assume per-service Free Tier eligibility solely from CLI authentication o
 
 The root domain already exists; no purchase is needed. Renewal is an existing owner expense, excluded from incremental project cost. DNS-only API with an integrated ACM certificate has no extra certificate/domain mapping fee. Optional Workers Free has a 100,000/day request and 10 ms CPU boundary; never upgrade to its paid plan. Hostinger alone cannot change the authoritative Cloudflare zone. Trusted owner-operated runner hardware/network cost is not priced as a new cloud service; no paid runner is approved.
 
-State-only model remains about 0.014720/7 days and 0.018170/30 days before credits. Billing observations and source snapshots are in [the current report](PHASE_4A_VERIFICATION.md); zero monthly displayed cost does not establish a settled invoice.
+State-only model remains about 0.014720/7 days and 0.018170/30 days before credits. Billing observations and source snapshots are in [public verification summary](../README.md#verification-and-evidence); zero monthly displayed cost does not establish a settled invoice.
 
 Sources: [Azure storage pricing](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/), [DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/), [Lambda](https://aws.amazon.com/lambda/pricing/), [HTTP API](https://aws.amazon.com/api-gateway/pricing/), [S3](https://aws.amazon.com/s3/pricing/), [Secrets Manager](https://aws.amazon.com/secrets-manager/pricing/), [Systems Manager](https://aws.amazon.com/systems-manager/pricing/), [KMS](https://aws.amazon.com/kms/pricing/), [Workers Free](https://developers.cloudflare.com/workers/platform/pricing/).
 
@@ -64,4 +80,4 @@ At the Phase 4A boundary the table/objects were empty, HMAC had no value and fro
 
 The authorized initial Angular publication contains 26 files / 897,809 bytes. Administrator/HMAC initialization is complete. A bounded live verification created two synthetic Orthodontist accounts (both subsequently disabled), one patient and one attachment; the retained S3 original/thumbnail total is 1,306 bytes. No new infrastructure or recurring service category was introduced.
 
-For December 7, 23:18–23:27 UTC (December 8 local), CloudWatch reported 70 API invocations with 15,066 ms total billed duration at 512 MB, one processor invocation with 1,781 ms billed at 1 GB, and DynamoDB 741 read / 879 write capacity units. Applying the existing model gives roughly USD 0.00093 for these Lambda/API/DynamoDB variable components. This is a partial estimate: ingestion can lag and it excludes Azure operations/egress, S3, secret/SSM/KMS, logs and inspection calls. It is not a bill or a new free-tier claim. The existing USD 0.20 reserve covers limited verification activity; the gross 7/30-day approval model is unchanged. See [Phase 4B evidence](PHASE_4B_VERIFICATION.md).
+For December 7, 23:18–23:27 UTC (December 8 local), CloudWatch reported 70 API invocations with 15,066 ms total billed duration at 512 MB, one processor invocation with 1,781 ms billed at 1 GB, and DynamoDB 741 read / 879 write capacity units. Applying the existing model gives roughly USD 0.00093 for these Lambda/API/DynamoDB variable components. This is a partial estimate: ingestion can lag and it excludes Azure operations/egress, S3, secret/SSM/KMS, logs and inspection calls. It is not a bill or a new free-tier claim. The existing USD 0.20 reserve covers limited verification activity; the gross 7/30-day approval model is unchanged. See [public verification summary](../README.md#verification-and-evidence).

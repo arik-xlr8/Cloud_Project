@@ -1,6 +1,12 @@
 # Requirements traceability
 
-Phase 4A provisioned approved Alternative B; Phase 4B published Angular and verified the actual authenticated AWS workflow. **Creation/configuration, application functionality and end-to-end demonstration remain separate milestones.** Cloud VERIFIED below applies only to the named live checks. F1/Cosmos are retired; Phase 5 is VERIFIED for the named delivery/analytics checks, and Phase 6 is not authorized. [Current Turkish report](PHASE_5_VERIFICATION.md).
+## Final delivery acceptance
+
+All eleven technical course requirements below retain actual cloud evidence and are classified **PASSED** in the [public verification summary](../README.md#verification-and-evidence). Current regression is **284 passed**, plus **30 native-console cases**; an additional focused live back/forward, mobile-route and theme check passed **16/16**; selected clinical races, duplicate/late S3 events, four zero-drift plans and available actual costs were verified. The existing Phase 4B/5 Entra/GA4/OIDC evidence remains valid for the unchanged deployed application.
+
+This is not complete academic submission acceptance: physical Safari, human accessibility, individually classified advanced recovery/fault variants, cost screenshots, academic attribution and final video remain open. **Final submission remains NO-GO pending owner deliverables; Phase 7 preparation is authorized.** Historical scenario/test counts below are not current totals.
+
+Phase 4A provisioned approved Alternative B; Phase 4B published Angular and verified the actual authenticated AWS workflow. **Creation/configuration, application functionality and end-to-end demonstration remain separate milestones.** Cloud VERIFIED below applies only to the named live checks. F1/Cosmos are retired; Phase 5 is VERIFIED for the named delivery/analytics checks, and final delivery preparation is in progress. [public verification summary](../README.md#verification-and-evidence).
 
 Status vocabulary: **NOT STARTED** = no implementation; **SCAFFOLDED** = boundary only; **IMPLEMENTED** = executable code/configuration exists; **VERIFIED** = the stated test/real evidence passed. Local and cloud evidence are separate.
 
@@ -66,7 +72,7 @@ Shared design references: [requirements](PRODUCT_REQUIREMENTS.md), [data model a
 | 2F | FDI chart, procedure/history/review cycles | VERIFIED locally: ProcedureReviewTests, odontogram component/browser keyboard tests |
 | 2G | Stored-data dashboard; historical quota portion superseded | DashboardLegacyTests verifies dashboard/reversal, absent quota surfaces and preserved legacy rows |
 | 2H | Bounded private files, actual decoding/thumbnails, tombstones | VERIFIED locally: AttachmentTests, BoundaryTests, upload/restart browser flow |
-| 2I | Full workflow, responsive screenshots, quality gates and reports | See exact results and remaining manual limits in [Phase 2 report](PHASE_2_VERIFICATION.md) |
+| 2I | Full workflow, responsive screenshots, quality gates and reports | See exact results and remaining manual limits in [public verification summary](../README.md#verification-and-evidence) |
 
 The [acceptance matrix](ACCEPTANCE_CRITERIA.md#phase-2-local-execution-matrix) classifies each scenario separately. A local PASSED entry never certifies a C/cloud variant. The historical local evidence below is supplemented by the named Phase 4B/5 live checks in the current matrix above; the complete university project is not declared complete.
 
@@ -85,4 +91,4 @@ The [acceptance matrix](ACCEPTANCE_CRITERIA.md#phase-2-local-execution-matrix) c
 | Responsive visuals | Shared tokens, mobile cards/bottom navigation, safe-area CSS | Seven specified viewport screenshots; physical gestures remain manual |
 | Preserved clinical/security behavior | Existing owner/role/session/ETag/storage boundaries | Full API suite; real API restart/image/workflow and cross-role browser tests |
 
-Exact commands, counts, image paths and limitations are in [PHASE_2_5_VERIFICATION.md](PHASE_2_5_VERIFICATION.md). No cloud status is advanced by these local results.
+Exact commands, counts, image paths and limitations are in [public verification summary](../README.md#verification-and-evidence). No cloud status is advanced by these local results.

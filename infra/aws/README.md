@@ -1,6 +1,6 @@
 ## Current Phase 4A status
 
-The root is initialized against the existing private `application/aws.tfstate` key and 27 reviewed application objects are provisioned. Both .NET artifacts are deployed; final drift is zero. HMAC/user initialization and actual UI/image/Entra workflows are deferred. [Actual report](../../docs/PHASE_4A_VERIFICATION.md). Earlier Phase 3C implementation descriptions below are historical context.
+The root is initialized against the existing private `application/aws.tfstate` key and 27 reviewed application objects are provisioned. Both .NET artifacts are deployed; final drift is zero. HMAC/user initialization and actual UI/image/Entra workflows are deferred. [public verification summary](../../README.md#verification-and-evidence). Earlier Phase 3C implementation descriptions below are historical context.
 
 # AWS application root
 
