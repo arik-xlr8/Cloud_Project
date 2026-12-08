@@ -78,3 +78,6 @@ docs/DEMO_*.md
 docs/REPOSITORY_SECURITY_AUDIT.md
 docs/CLOUD_ACCOUNT_READINESS.md
 docs/private/
+# Original owner-provided billing captures; publish only sanitized docs/images copies
+/azure-actual-cost.[Pp][Nn][Gg]
+/aws-actual-cost.[Pp][Nn][Gg]

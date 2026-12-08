@@ -1,6 +1,15 @@
-# Cost estimates and observations ? December 8, 2026
+# Cost estimates and observations — December 9, 2026
 
-## Latest read-only observation
+## Owner-supplied actual screenshots
+
+The final [README cost evidence](../README.md#cost-estimate-and-actual-cost-evidence) embeds sanitized originals supplied on December 9. Azure displays **actual cost < USD 0.01** for December 2026, a **USD 6.08 forecast** and the existing **USD 5/month budget**. The forecast is not a charge and exceeds both the budget and the workload model; continued monitoring is needed.
+
+AWS displays **USD 0.04 total** for the selected **December 1, 2025–December 9, 2026** range, with monthly granularity and one applied filter. This is not a project-only attribution or a paid invoice. The screenshot does not separately show gross/credit/net components. Its newer amount does not replace or retroactively change the different-scope API observations below.
+
+Both images retain their original costs, dates and labels. Only sensitive identity/browser fields have opaque masks; every unmasked pixel was checked against the preserved local original. Model inputs were last validated December 8; rerunning the model on December 9 reproduced USD 0.614257/7 days and USD 1.930470/30 days including reserve. No new price lookup or settled billing confirmation is implied.
+
+
+## Earlier read-only API observation
 
 December 8, 2026, **02:55:27 UTC / 05:55:27 Istanbul**: Azure project December-MTD ActualCost is **USD 0.0001841 pretax** (posted state usage); AWS account usage **USD 0.0002724**, credit **USD -0.0002724**, available estimated net **USD 0**. No settled invoice or out-of-pocket payment is verified. Both USD 5 alerts and AWS Free Plan ACTIVE are unchanged. Earlier observations below are historical snapshots; use the latest [README cost evidence](../README.md#cost-estimate-and-actual-cost-evidence) for submission.
 
@@ -12,7 +21,7 @@ AWS Cost Explorer queried Dec 1 inclusive–Dec 9 exclusive, daily `UnblendedCos
 
 Both existing monthly USD 5 budgets remain configured (Azure four notifications; AWS three). Their displayed monthly actuals were still zero at the earlier budget read; billing/budget timing and rounding differ. Azure's separate annual USD 25 budget shows historical account actual **USD 3.6459202045647405**, which is not the project's spend. Notification delivery and settled invoices were not tested. Budgets are alerts, not spending caps.
 
-The gross model below remains unchanged; available credits do not remove usage charges from the estimate. Genuine cost screenshots still require owner capture, with identifiers hidden. [public verification summary](../README.md#verification-and-evidence), [public verification summary](../README.md#verification-and-evidence). Private raw cost responses stay outside Git.
+The gross model below remains unchanged; available credits do not remove usage charges from the estimate. The final README now includes the owner-supplied screenshots described above; these earlier API figures remain historical. [public verification summary](../README.md#verification-and-evidence), [public verification summary](../README.md#verification-and-evidence). Private raw cost responses stay outside Git.
 
 API definitions: [Azure Cost Management Query](https://learn.microsoft.com/en-us/rest/api/cost-management/query/usage?view=rest-cost-management-2025-03-01), [AWS GetCostAndUsage](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html).
 
