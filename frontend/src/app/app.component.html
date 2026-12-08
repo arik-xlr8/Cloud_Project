@@ -1,0 +1,24 @@
+<main>
+  <p class="eyebrow">Yerel bağlantı durumu</p>
+  <h1>Tooth Fairy</h1>
+  <p>Yerel uygulamanın API bağlantı kontrolü.</p>
+  <section aria-labelledby="status-title">
+    <h2 id="status-title">Bağlantı bilgileri</h2>
+    <dl>
+      <div><dt>Ortam</dt><dd>Yerel geliştirme</dd></div>
+      <div><dt>Arayüz</dt><dd>Hazır</dd></div>
+      <div aria-live="polite" aria-atomic="true">
+        <dt>API</dt>
+        <dd data-testid="backend-status">
+          @switch (backendState()) {
+            @case ('loading') { Bağlantı kontrol ediliyor… }
+            @case ('connected') { Bağlandı }
+            @case ('error') { Ulaşılamıyor — API sunucusunu başlatıp tekrar deneyin. }
+          }
+        </dd>
+      </div>
+    </dl>
+    <button type="button" (click)="refresh()" [disabled]="backendState() === 'loading'">Tekrar dene</button>
+  </section>
+  <p class="note">Bu sayfa yalnızca yerel API bağlantısını denetler. Bulut bağlantısını doğrulamaz.</p>
+</main>

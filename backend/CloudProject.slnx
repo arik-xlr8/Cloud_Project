@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CloudProject.Api/CloudProject.Api.csproj" />
+  <Project Path="CloudProject.Api.Tests/CloudProject.Api.Tests.csproj" />
+  <Project Path="ToothFairy.ImageProcessor/ToothFairy.ImageProcessor.csproj" />
+  <Project Path="../tools/ToothFairy.Local/ToothFairy.Local.csproj" />
+  <Project Path="../tools/ToothFairy.Cloud/ToothFairy.Cloud.csproj" />
+</Solution>

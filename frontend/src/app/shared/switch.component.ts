@@ -1,0 +1,3 @@
+import { Component, input, model } from '@angular/core';
+@Component({selector:'tf-switch',template:`<label class="switch-control" [class.disabled]="disabled()"><input type="checkbox" role="switch" [checked]="checked()" [disabled]="disabled()" [attr.aria-label]="accessibleLabel()||label()" (change)="checked.set($any($event.target).checked)"/><span class="switch-track" aria-hidden="true"><span></span></span><span class="switch-label">{{label()}}</span></label>`,styles:[':host{display:block;min-width:0}']})
+export class SwitchComponent {checked=model(false);label=input('');accessibleLabel=input('');disabled=input(false);}

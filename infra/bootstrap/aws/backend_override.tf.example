@@ -1,0 +1,4 @@
+# Copy to backend_override.tf only AFTER the approved local bootstrap apply.
+terraform {
+  backend "s3" {}
+}

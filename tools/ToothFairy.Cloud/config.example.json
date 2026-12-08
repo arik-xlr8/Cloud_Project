@@ -1,0 +1,16 @@
+{
+  "ApprovedAccountId": "000000000000",
+  "ApprovedProjectSuffix": "replace1",
+  "Cloud": {
+    "Enabled": true,
+    "Region": "eu-north-1",
+    "TableName": "tf-replace1-records",
+    "BucketName": "tf-images-replace1",
+    "UploadSecretArn": "arn:aws:secretsmanager:eu-north-1:000000000000:secret:tf-replace1-upload-intent-signing-REPLACE",
+    "DataProtectionPrefix": "/toothfairy/replace1/data-protection",
+    "AllowedOrigins": ["https://tfwebreplace1.z1.web.core.windows.net"],
+    "CookieOrigins": [],
+    "EntraTenantId": "00000000-0000-0000-0000-000000000001",
+    "EntraAudience": "00000000-0000-0000-0000-000000000002"
+  }
+}

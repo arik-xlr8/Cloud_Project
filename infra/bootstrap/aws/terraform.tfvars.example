@@ -1,0 +1,6 @@
+aws_account_id        = "000000000000"
+name_suffix           = "replace1"
+github_subject_prefix = "repo:arik-xlr8@1/Cloud_Project@2"
+enable_github_federation = false
+# Existing provider, when present: supply its exact same-account ARN.
+# existing_github_oidc_provider_arn = "arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com"

@@ -1,0 +1,5 @@
+resource_group_name = "replace-with-existing-state-rg"
+storage_account_name = "replace-with-existing-state-account"
+container_name = "appstate"
+key = "application/edge.tfstate"
+use_azuread_auth = true

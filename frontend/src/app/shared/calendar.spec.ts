@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {calendarDays,intersects} from './calendar';
+describe('Istanbul calendar',()=>{it('starts weeks on Monday across month boundaries',()=>{expect(calendarDays('2026-12-06','week')).toEqual(['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06']);});it('includes cross-midnight work on both days without touching-end overlap',()=>{expect(intersects('2026-12-06T23:45:00+03:00','2026-12-07T00:15:00+03:00','2026-12-07')).toBe(true);expect(intersects('2026-12-06T23:30:00+03:00','2026-12-07T00:00:00+03:00','2026-12-07')).toBe(false);});});

@@ -1,0 +1,10 @@
+aws_account_id = "000000000000"
+name_suffix = "replace1"
+azure_tenant_id = "00000000-0000-0000-0000-000000000002"
+# Read actual non-secret outputs after approved Azure provisioning.
+entra_api_client_id = "00000000-0000-0000-0000-000000000003"
+frontend_origins = ["https://tfwebreplace1.z1.web.core.windows.net"]
+enable_certificate = false
+activate_custom_domain = false
+custom_api_domain = "api.toothfairy.project-domain.site"
+runtime_permissions_boundary_arn = null

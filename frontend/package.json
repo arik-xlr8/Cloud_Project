@@ -1,0 +1,42 @@
+{
+  "name": "cloud-project-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "scripts": {
+    "start": "ng serve --host 127.0.0.1 --ssl --ssl-cert ../.local/tls/localhost.crt --ssl-key ../.local/tls/localhost.key",
+    "build": "ng build --configuration production",
+    "lint": "eslint .",
+    "test": "ng test --watch=false",
+    "test:e2e": "playwright test",
+    "prebuild": "node build-auth-bridge.mjs",
+    "prestart": "node build-auth-bridge.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.2",
+    "@angular/compiler": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/forms": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/router": "22.3.2",
+    "@azure/msal-browser": "5.31.0",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.0",
+    "@angular/cli": "22.3.0",
+    "@angular/compiler-cli": "22.3.2",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "angular-eslint": "22.8.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "jsdom": "31.0.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "4.1.12"
+  }
+}

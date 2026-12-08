@@ -1,0 +1,78 @@
+/* Keep the aquatic brand colors; theme surfaces and text without filtering images. */
+:root {--link:var(--primary)}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --background:#121b1e; --surface:#121b1e; --text:#e5f2f2; --muted:#a5b8bc;
+  --border:#34494f; --link:#5eead4; --light:#173b35;
+  --indigo-text:#c4bfff; --indigo-light:#2d2b49;
+  --warning:#f87171; --success:#4ade80; --amber:#fcd68a;
+  --control-hover:#25383e; --control-active:#30474e;
+  --shadow:0 2px 8px #00000018;
+}
+html,body {color:var(--text);background:var(--background)}
+
+:root[data-theme="dark"] :is(input,select,textarea,.search-field) {border-color:#456169}
+:root[data-theme="dark"] :is(input,textarea)::placeholder {color:#94aeb5}
+:root[data-theme="dark"] :is(button:not(.primary):not(.quiet):enabled:hover,.button-link:not(.primary):hover) {border-color:#526d75}
+:root[data-theme="dark"] :is(.topbar,.sidebar,.bottom-nav,.sidebar-user,.toolbar,.form-actions,.list-row,td,.calendar-cell,.reminder-preview,.chart-toolbar,.selected-teeth,.tooth-row.lower) {border-color:var(--border)}
+:root[data-theme="dark"] :is(.topbar,.bottom-nav) {background:var(--surface)}
+:root[data-theme="dark"] :is(.breadcrumb,.workspace-label,.sidebar nav a,.bottom-nav a,.app-footer,.stat-card small,.time-block small,.search-field tf-icon,.row-chevron,.divider,.event-status,.calendar-event p,.chart-hint,.orientation,.arch-label,.quiet-banner) {color:var(--muted)}
+:root[data-theme="dark"] :is(.breadcrumb strong,.empty h3) {color:var(--text)}
+:root[data-theme="dark"] .breadcrumb>span {color:#789097}
+:root[data-theme="dark"] :is(.sidebar nav a:hover,.visit-context,.demo-note,.photo-card img,.image-placeholder,.calendar-arrows .icon-button,.segmented,.progress-track) {background:#1b2a2f}
+:root[data-theme="dark"] :is(.sidebar nav a.active,.bottom-nav a.active) {background:#173b35;color:var(--link)}
+:root[data-theme="dark"] :is(.stat-icon,.stat-card:nth-child(n) .stat-icon,.avatar,.badge-number,.reminder-chip,.record-mark) {background:#193c35;color:var(--link);border-color:#315d51}
+:root[data-theme="dark"] :is(.section-symbol,.time-block,.calendar-event .event-time) {color:var(--link)}
+:root[data-theme="dark"] .section-symbol.amber {color:var(--amber)}
+:root[data-theme="dark"] .reminder-dot.read {background:#71878d}
+
+:root[data-theme="dark"] th {background:#1b292e;color:#b7cbd0}
+:root[data-theme="dark"] tbody tr:hover {background:#1c2c31}
+:root[data-theme="dark"] .interactive-row:hover:not(:has(a:hover,button:hover,input:hover,select:hover,label:hover)) {background:var(--control-hover)}
+:root[data-theme="dark"] .interactive-row:active:not(:has(a:active,button:active,input:active,select:active,label:active)) {background:var(--control-active)}
+:root[data-theme="dark"] :is(.status,.status.blue) {background:#1b4035;color:#9aefd1}
+:root[data-theme="dark"] .status.neutral {background:#2a3b43;color:#c3d4de}
+:root[data-theme="dark"] .status.amber {background:#42351e;color:var(--amber)}
+:root[data-theme="dark"] .status.red {background:#46292d;color:#ffb4b4}
+:root[data-theme="dark"] .danger {color:#ffabab!important}
+:root[data-theme="dark"] button.danger:enabled:hover {background:#42282d;border-color:#865057}
+:root[data-theme="dark"] .error {background:#3d252a;color:#ffb4b4;border-color:#83525b}
+:root[data-theme="dark"] .info {background:#19372f;color:#b4ecd7;border-color:#3c6759}
+:root[data-theme="dark"] .loading:before {border-color:#365851;border-top-color:var(--accent)}
+:root[data-theme="dark"] .warning-dot {background:#f87171}
+:root[data-theme="dark"] .warning-overflow {color:#ffabab}
+:root[data-theme="dark"] .warning-tooltip {background:#dcebef;color:#152c31}
+
+:root[data-theme="dark"] .switch-track {background:#536a72}
+:root[data-theme="dark"] .switch-control input:checked+.switch-track {background:var(--accent)}
+:root[data-theme="dark"] :is(.linked-procedure,.visit-procedure) {border-color:#535176}
+:root[data-theme="dark"] .linked-procedure {background:#24243d}
+:root[data-theme="dark"] .linked-procedure:hover {background:var(--indigo-light)}
+:root[data-theme="dark"] .visit-procedure>.row-actions {border-color:#454560}
+
+:root[data-theme="dark"] :is(.calendar-weekday,.calendar-cell.outside) {background:#19262b}
+:root[data-theme="dark"] .calendar-cell.outside .day-number {color:#819aa2}
+:root[data-theme="dark"] .calendar-cell.today {background:#172f2b}
+:root[data-theme="dark"] .calendar-cell.selected-day {background:#1c3d34}
+:root[data-theme="dark"] .selected-day:not(.today) .day-number {background:#2a5849;color:#bcf5df}
+:root[data-theme="dark"] .day-select:hover {background:#335b4e55}
+:root[data-theme="dark"] .calendar-event {background:#193b32}
+:root[data-theme="dark"] .calendar-event.cancelled {background:#29383e;border-color:#6f858e}
+:root[data-theme="dark"] .agenda-event {background:#182a26;border-color:#3a5b50}
+:root[data-theme="dark"] .segmented button.selected {background:#30464c;color:var(--link)}
+
+:root[data-theme="dark"] .odontogram {background:#16221f;border-color:var(--border)}
+:root[data-theme="dark"] .odontogram :is(.chart-toolbar .chosen,.chart-toolbar [aria-pressed=true],.selected-teeth button) {background:#234b3e;border-color:#4a7b65;color:#bdf4dd}
+:root[data-theme="dark"] .tooth {color:#b0ccc4}
+:root[data-theme="dark"] :is(.tooth:hover,.tooth.selected) {background:#234336}
+:root[data-theme="dark"] .tooth-outline {fill:#d3e1dd;stroke:#8bb8a9}
+:root[data-theme="dark"] .tooth-detail {stroke:#628e7e}
+:root[data-theme="dark"] .odontogram .selected .tooth-outline {fill:#bff1e6;stroke:#14b8a6}
+:root[data-theme="dark"] .odontogram :is(.selected .tooth-number,.tooth-check) {color:#6ee7c5}
+:root[data-theme="dark"] .tooth.midline:after {border-color:#416a59}
+
+:root[data-theme="dark"] .login-story {background:#17312c}
+:root[data-theme="dark"] :is(.story-content>p,.floating-note) {color:#b2d9ce}
+:root[data-theme="dark"] .floating-note {border-color:#456b5e}
+:root[data-theme="dark"] .illustration-orbit {background:#1e453a;border-color:#3b6d59}
+:root[data-theme="dark"] .illustration-orbit:after {border-color:#4b806b}

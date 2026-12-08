@@ -1,0 +1,66 @@
+name: Gated read-only cloud plan
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-release
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: vars.CLOUD_PLAN_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    environment: terraform-plan
+    runs-on: [self-hosted, linux, tooth-fairy-trusted]
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      CLOUD_PLAN_ENABLED: ${{ vars.CLOUD_PLAN_ENABLED }}
+      ARM_CLIENT_ID: ${{ vars.AZURE_PLAN_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      PROJECT_SUFFIX: ${{ vars.PROJECT_SUFFIX }}
+      APPLICATION_OWNER_OBJECT_ID: ${{ vars.APPLICATION_OWNER_OBJECT_ID }}
+      OIDC_SUBJECT_PREFIX: ${{ vars.OIDC_SUBJECT_PREFIX }}
+      AZURE_STATE_RESOURCE_GROUP: ${{ vars.AZURE_STATE_RESOURCE_GROUP }}
+      AZURE_STATE_ACCOUNT: ${{ vars.AZURE_STATE_ACCOUNT }}
+      AWS_STATE_BUCKET: ${{ vars.AWS_STATE_BUCKET }}
+      AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+      AWS_RUNTIME_BOUNDARY_ARN: ${{ vars.AWS_RUNTIME_BOUNDARY_ARN }}
+      CUSTOM_FRONTEND_ORIGIN: ${{ vars.CUSTOM_FRONTEND_ORIGIN }}
+      CUSTOM_API_DOMAIN: ${{ vars.CUSTOM_API_DOMAIN }}
+      ENABLE_CERTIFICATE: ${{ vars.ENABLE_CERTIFICATE || 'false' }}
+      ACTIVATE_CUSTOM_DOMAIN: ${{ vars.ACTIVATE_CUSTOM_DOMAIN || 'false' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          global-json-file: global.json
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Package locally before cloud authentication
+        run: |
+          dotnet restore backend/CloudProject.slnx --locked-mode
+          dotnet tool install Amazon.Lambda.Tools --version 7.0.0 --tool-path .tools/lambda-tools
+          python3 scripts/package-lambda.py
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ env.ARM_CLIENT_ID }}
+          tenant-id: ${{ env.ARM_TENANT_ID }}
+          subscription-id: ${{ env.ARM_SUBSCRIPTION_ID }}
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: eu-north-1
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          role-duration-seconds: 900
+          mask-aws-account-id: true
+      - name: Read-only plans, private review files and change digest
+        run: python3 scripts/cloud-ci.py plan
+      # Never upload raw plan/state as a public repository artifact.

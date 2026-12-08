@@ -1,0 +1,4 @@
+# Future Cloudflare account/zone IDs; no credentials in this file.
+account_id = "replace-with-approved-account-id"
+zone_id = "replace-with-approved-zone-id"
+azure_origin = "https://tfwebreplace1.z1.web.core.windows.net"

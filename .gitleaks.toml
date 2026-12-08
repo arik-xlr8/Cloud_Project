@@ -1,0 +1,16 @@
+title = "Cloud Project secret scanning"
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated dependencies, tools, caches and build artifacts only"
+paths = [
+  '''(^|[\\/])\.git[\\/]''',
+  '''(^|[\\/])\.tools[\\/]''',
+  '''(^|[\\/])\.cache[\\/]''',
+  '''(^|[\\/])\.local[\\/]''',
+  '''(^|[\\/])node_modules[\\/]''',
+  '''(^|[\\/])\.angular[\\/]''',
+  '''(^|[\\/])\.terraform[\\/]''',
+  '''(^|[\\/])(bin|obj|dist|test-results|playwright-report)[\\/]'''
+]

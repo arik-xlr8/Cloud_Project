@@ -1,0 +1,7 @@
+subscription_id       = "00000000-0000-0000-0000-000000000001"
+tenant_id             = "00000000-0000-0000-0000-000000000002"
+name_suffix           = "replace1"
+location              = "northeurope"
+state_client_ipv4_cidrs = ["203.0.113.10/32"]
+state_read_principal_ids = []
+state_write_principal_ids = []

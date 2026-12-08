@@ -1,0 +1,7 @@
+# NOT ACTIVE. Public identifiers only; use OIDC/session authentication.
+bucket       = "REPLACE_STATE_BUCKET"
+key          = "application/aws.tfstate"
+region       = "eu-north-1"
+encrypt      = true
+use_lockfile = true
+

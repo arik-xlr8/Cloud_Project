@@ -1,0 +1,134 @@
+name: Disabled until approved - main cloud release
+on:
+  workflow_dispatch:
+    inputs:
+      activate:
+        description: Explicitly authorize this already-reviewed release
+        type: boolean
+        default: false
+      approved_commit:
+        description: Exact main commit from the trusted read-only plan
+        type: string
+        required: true
+      approved_change_digest:
+        description: Digest of the privately reviewed Azure and AWS plans
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: cloud-release
+  cancel-in-progress: false
+env:
+  CLOUD_PLAN_ENABLED: ${{ vars.CLOUD_PLAN_ENABLED }}
+  CLOUD_DEPLOY_ENABLED: ${{ vars.CLOUD_DEPLOY_ENABLED }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  PROJECT_SUFFIX: ${{ vars.PROJECT_SUFFIX }}
+  APPLICATION_OWNER_OBJECT_ID: ${{ vars.APPLICATION_OWNER_OBJECT_ID }}
+  OIDC_SUBJECT_PREFIX: ${{ vars.OIDC_SUBJECT_PREFIX }}
+  AZURE_STATE_RESOURCE_GROUP: ${{ vars.AZURE_STATE_RESOURCE_GROUP }}
+  AZURE_STATE_ACCOUNT: ${{ vars.AZURE_STATE_ACCOUNT }}
+  AWS_STATE_BUCKET: ${{ vars.AWS_STATE_BUCKET }}
+  AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+  AWS_RUNTIME_BOUNDARY_ARN: ${{ vars.AWS_RUNTIME_BOUNDARY_ARN }}
+  CUSTOM_FRONTEND_ORIGIN: ${{ vars.CUSTOM_FRONTEND_ORIGIN }}
+  CUSTOM_API_DOMAIN: ${{ vars.CUSTOM_API_DOMAIN }}
+  ENABLE_CERTIFICATE: ${{ vars.ENABLE_CERTIFICATE || 'false' }}
+  ACTIVATE_CUSTOM_DOMAIN: ${{ vars.ACTIVATE_CUSTOM_DOMAIN || 'false' }}
+jobs:
+  quality:
+    if: inputs.activate && vars.CLOUD_DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' && inputs.approved_commit == github.sha
+    uses: ./.github/workflows/ci.yml
+  infrastructure:
+    needs: quality
+    environment: production-infrastructure
+    runs-on: [self-hosted, linux, tooth-fairy-trusted]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ARM_CLIENT_ID: ${{ vars.AZURE_APPLY_CLIENT_ID }}
+      APPROVED_COMMIT: ${{ inputs.approved_commit }}
+      APPROVED_CHANGE_DIGEST: ${{ inputs.approved_change_digest }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          global-json-file: global.json
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Build reviewed commit
+        run: |
+          dotnet restore backend/CloudProject.slnx --locked-mode
+          dotnet tool install Amazon.Lambda.Tools --version 7.0.0 --tool-path .tools/lambda-tools
+          python3 scripts/package-lambda.py
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6
+        with:
+          client-id: ${{ env.ARM_CLIENT_ID }}
+          tenant-id: ${{ env.ARM_TENANT_ID }}
+          subscription-id: ${{ env.ARM_SUBSCRIPTION_ID }}
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: eu-north-1
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          role-duration-seconds: 1800
+          mask-aws-account-id: true
+      - name: Apply only matching reviewed plans with zero deletes or replacements
+        run: python3 scripts/cloud-ci.py apply
+  deployment:
+    needs: infrastructure
+    environment: production-deployment
+    runs-on: [self-hosted, linux, tooth-fairy-trusted]
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ARM_CLIENT_ID: ${{ vars.AZURE_DEPLOY_CLIENT_ID }}
+      GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          global-json-file: global.json
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Build public assets and .NET artifacts before cloud authentication
+        run: |
+          npm ci --prefix frontend --no-fund
+          npm --prefix frontend run build
+          dotnet restore backend/CloudProject.slnx --locked-mode
+          dotnet tool install Amazon.Lambda.Tools --version 7.0.0 --tool-path .tools/lambda-tools
+          python3 scripts/package-lambda.py
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6
+        with:
+          client-id: ${{ env.ARM_CLIENT_ID }}
+          tenant-id: ${{ env.ARM_TENANT_ID }}
+          subscription-id: ${{ env.ARM_SUBSCRIPTION_ID }}
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-north-1
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          role-duration-seconds: 900
+          mask-aws-account-id: true
+      - name: Read application outputs and deploy with temporary identities
+        run: |
+          python3 scripts/cloud-ci.py init
+          python3 scripts/deploy-lambda.py
+          python3 scripts/deploy-static.py
+          python3 scripts/cloud-smoke.py

@@ -1,0 +1,9 @@
+# NOT ACTIVE. Public identifiers only; never add access keys.
+resource_group_name  = "REPLACE_STATE_RESOURCE_GROUP"
+storage_account_name = "REPLACE_STATE_ACCOUNT"
+container_name       = "appstate"
+key                  = "application/azure.tfstate"
+use_azuread_auth     = true
+use_oidc             = false
+# Local CLI authentication. Set use_oidc=true only in the approved CI job.
+

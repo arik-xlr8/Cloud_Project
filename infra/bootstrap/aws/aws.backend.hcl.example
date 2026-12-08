@@ -1,0 +1,6 @@
+# Public placeholders only. Initial bootstrap uses local state.
+bucket       = "REPLACE_STATE_BUCKET"
+key          = "bootstrap/aws.tfstate"
+region       = "eu-north-1"
+encrypt      = true
+use_lockfile = true

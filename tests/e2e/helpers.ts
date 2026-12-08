@@ -1,0 +1,16 @@
+import { expect,Page,test } from '../../frontend/node_modules/@playwright/test';
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
+export const doctorPassword=process.env['PW_DOCTOR_PASSWORD']!;
+export const adminPassword=process.env['PW_ADMIN_PASSWORD']!;
+export const evidence=path.resolve('..','.cache/phase2.5/screenshots');
+mkdirSync(evidence,{recursive:true});
+export const localDate=(offset=0)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date(Date.now()+offset*86400000));
+export async function login(page:Page,username='gözler',password=doctorPassword){test.setTimeout(Math.max(test.info().timeout,90000));await page.goto('/login');for(let attempt=0;attempt<2;attempt++){await page.getByLabel('Kullanıcı adı',{exact:true}).fill(username);await page.getByLabel('Şifre',{exact:true}).fill(password);const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/v1/auth/login');await page.getByRole('button',{name:'Giriş Yap',exact:true}).click();const result=await response;if(result.status()!==429)break;expect(attempt,'Only the existing one-minute rate limit may delay login').toBe(0);await page.waitForTimeout(60200-Date.now()%60000);}await expect(page).not.toHaveURL(/\/login$/);}
+export async function api(page:Page,method:string,url:string,body?:unknown,etag?:string){const csrf=await page.request.get('/api/v1/auth/csrf');const token=(await csrf.json()).token;return page.request.fetch('/api/v1'+url,{method,data:body,headers:{Origin:'https://localhost:4200','X-CSRF-Token':token,'Idempotency-Key':crypto.randomUUID(),...(etag?{'If-Match':etag}:{})}});}
+export async function data(page:Page,method:string,url:string,body?:unknown,etag?:string){const r=await api(page,method,url,body,etag);expect(r.ok(),method+' '+url+' status '+r.status()).toBe(true);return r.json();}
+export async function logout(page:Page){expect((await api(page,'POST','/auth/logout',{})).ok()).toBe(true);await page.goto('/login');}
+export async function snapshot(page:Page,name:string){await expect(page.locator('.loading')).toHaveCount(0);await expect(page.locator('dialog,[role="dialog"]')).toHaveCount(0);await page.screenshot({path:path.join(evidence,name+'.png'),fullPage:true});if(name.startsWith('calendar-'))await page.screenshot({path:path.join(evidence,name+'-viewport.png')});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' horizontal overflow').toBe(true);}
+export async function patient(page:Page,name='Demo Takvim') {return data(page,'POST','/patients',{displayName:name,treatmentStartDate:localDate(-30),treatmentCategoryId:'category:treatment:0',treatmentStatus:'active'});}
+export async function appointment(page:Page,patientId:string,date:string,time='15:00'){return data(page,'POST','/appointments',{patientId,startAt:date+'T'+time+':00+03:00',durationMinutes:30,purpose:'Ortodontik kontrol',reminderOffsetsMinutes:[60],sameDayReminderTime:'08:00'});}
+export async function procedure(page:Page,patientId:string,appointmentId:string,date:string,category=1){const result=await data(page,'POST','/procedures',{patientId,appointmentId,procedureCategoryId:'category:procedure:'+category,scope:'selectedTeeth',selectedTeeth:[11,21],clinicalNotes:'Sentetik doğrulama kaydı'});expect(result.plannedDate).toBe(date);return result;}

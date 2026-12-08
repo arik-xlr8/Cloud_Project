@@ -1,0 +1,74 @@
+# Project-local tools and caches
+.tools/
+.cache/
+artifacts/
+.local/
+*.db
+*.db-shm
+*.db-wal
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+playwright-report/
+test-results/
+# .NET
+**/bin/
+**/obj/
+TestResults/
+# Editors / OS
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+# Python tooling output
+__pycache__/
+*.py[cod]
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+.aws/
+.azure/
+credentials*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.publishsettings
+*.pubxml.user
+# Terraform: lock files are intentionally retained
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+*.tfplan.*
+tfplan
+tfplan.*
+*.plan
+*.plan.json
+*.plan.*
+crash.log
+crash.*.log
+*.backend.hcl
+!*.backend.hcl.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Logs and temporary outputs may contain sensitive information
+*.log
+*.trx
+*.tmp
+frontend/public/auth-bridge.js
+frontend/public/analytics.js

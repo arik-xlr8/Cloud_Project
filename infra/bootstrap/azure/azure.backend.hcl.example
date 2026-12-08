@@ -1,0 +1,7 @@
+# Public placeholders only. Initial bootstrap uses local state.
+resource_group_name  = "REPLACE_STATE_RESOURCE_GROUP"
+storage_account_name = "REPLACE_STATE_ACCOUNT"
+container_name       = "tfstate"
+key                  = "bootstrap/azure.tfstate"
+use_azuread_auth      = true
+use_oidc             = false

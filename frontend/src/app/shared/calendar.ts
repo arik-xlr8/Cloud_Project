@@ -1,0 +1,4 @@
+export function dayAdd(date:string,days:number):string{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date(new Date(`${date}T12:00:00+03:00`).getTime()+days*86400000));}
+export function weekday(date:string):number{return (new Date(`${date}T12:00:00+03:00`).getUTCDay()+6)%7;}
+export function calendarDays(date:string,view:string):string[]{if(view==='day')return [date];const start=view==='week'?dayAdd(date,-weekday(date)):dayAdd(date.slice(0,8)+'01',-weekday(date.slice(0,8)+'01'));return Array.from({length:view==='week'?7:42},(_,i)=>dayAdd(start,i));}
+export function intersects(start:string,end:string,day:string):boolean{return new Date(start).getTime()<new Date(`${dayAdd(day,1)}T00:00:00+03:00`).getTime()&&new Date(end).getTime()>new Date(`${day}T00:00:00+03:00`).getTime();}

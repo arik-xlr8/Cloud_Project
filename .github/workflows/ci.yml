@@ -1,0 +1,75 @@
+name: Tooth Fairy local quality
+on:
+  workflow_call:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NG_CLI_ANALYTICS: 'false'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Install frontend dependencies
+        run: npm ci --prefix frontend --no-fund
+      - name: Frontend checks
+        run: |
+          npm --prefix frontend run lint
+          npm --prefix frontend run build
+          npm --prefix frontend test
+          npm --prefix frontend audit --audit-level=high
+      - name: Backend checks
+        run: |
+          python3 scripts/install-dynamodb-local.py
+          dotnet restore backend/CloudProject.slnx --locked-mode
+          dotnet build backend/CloudProject.slnx --configuration Release --no-restore
+          dotnet test backend/CloudProject.slnx --configuration Release --no-build --no-restore
+      - name: Browser integration with real API
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - name: Terraform schemas and offline infrastructure safety tests
+        run: |
+          dotnet tool install Amazon.Lambda.Tools --version 7.0.0 --tool-path .tools/lambda-tools
+          python3 scripts/package-lambda.py
+          node --test functions/edge/static-proxy.test.mjs
+          terraform fmt -check -recursive infra
+          for stack in infra/azure infra/aws infra/bootstrap/azure infra/bootstrap/aws infra/edge; do
+            terraform -chdir="$stack" init -backend=false -input=false -lockfile=readonly
+            terraform -chdir="$stack" validate
+            terraform -chdir="$stack" test
+          done
+          python3 scripts/check-doc-links.py
+      - name: Redacted secret scanning
+        run: |
+          bash scripts/install-gitleaks.sh
+          .tools/gitleaks/gitleaks dir . --redact --no-banner --config .gitleaks.toml
+          .tools/gitleaks/gitleaks git . --redact --no-banner --config .gitleaks.toml --log-opts='--all'
