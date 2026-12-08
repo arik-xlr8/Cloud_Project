@@ -1,6 +1,6 @@
 # Tooth Fairy architecture
 
-Phase 4A provisioned approved Alternative B: dedicated Azure Blob infrastructure/Entra registrations and AWS .NET 10 Lambda/HTTP API/DynamoDB/private S3/managed authentication infrastructure. The local SQLite/private-file product is unchanged. Angular and production account/HMAC initialization remain Phase 4B work. F1 and Cosmos DB are retired. [Actual verification](PHASE_4A_VERIFICATION.md).
+Approved Alternative B is live: dedicated Azure Blob Angular hosting/Entra registrations and AWS Stockholm .NET 10 Lambda/HTTP API/DynamoDB/private S3/managed authentication. Phase 4B completed HMAC/administrator initialization and authenticated deployment; Phase 5 completed GA4 and protected OIDC delivery. Phase 6 reverified the release and selected clinical races. Local SQLite/private files and approved UI behavior are preserved. F1 and Cosmos DB are retired. [public verification summary](../README.md#verification-and-evidence), [public verification summary](../README.md#verification-and-evidence).
 
 ```mermaid
 flowchart LR
@@ -21,26 +21,26 @@ flowchart LR
   B -.->|Consent; sanitized custom event| GA[GA4]
 ```
 
-The final demonstration will publish Angular to Azure and show it communicating with AWS; Phase 4A hosts only a harmless verification text object. Azure remote state alone is not the functional multi-cloud demonstration. The optional Cloudflare static Worker supplies custom-domain TLS while fetching the Azure origin; provider-assigned URLs work without it.
+The actual Azure Angular site communicates with AWS through the browser. Its 27 published files match the approved release. Provider HTTPS hosting uses short-lived in-memory bearer credentials and safe renewal; local development retains secure cookies/CSRF. The optional Cloudflare Worker is implemented/tested but not deployed. Custom DNS is unchanged.
 
 ## Implemented boundaries
 
 | Component | Local production implementation | Real cloud evidence |
 | --- | --- | --- |
 | API | Existing ASP.NET pipeline, AWS HTTP API v2 adapter | Managed dotnet10 deployed; health 200 and anonymous clinical 401 |
-| Persistence | DynamoDB SDK adapter, strong indexed queries and fenced atomic publication | Actual ACTIVE on-demand encrypted table; empty directory; persistence workflow pending |
-| Images | Direct 5,000,000-byte S3 POST, signed intent, event processor/private thumbnails | Private bucket, deployed processor and incoming-only notification verified; genuine upload chain pending |
-| Authentication | Passwords, Entra validation/linking, rotating memory bearer/optional cookies | Registrations/scopes verified; one Standard SecureString created by API; account/HMAC initialization and Entra sign-in pending |
-| Frontend | Path routing, public config, static bridge, keyless upload | Actual keyless static configuration and synthetic OAuth write/HTTPS read; Angular unpublished |
-| Infrastructure | Five validated roots, disabled OIDC workflows | 50 Terraform-managed objects, original 14 preserved, both application drift checks clean |
+| Persistence | DynamoDB SDK adapter, strong indexed queries and fenced atomic publication | Actual encrypted on-demand table; authenticated new-session persistence and concurrent scheduling verified |
+| Images | Direct 5,000,000-byte S3 POST, signed intent, event processor/private thumbnails | Actual private upload/ObjectCreated/thumbnail chain, duplicate and tombstone-after-late-upload checks verified |
+| Authentication | Passwords, Entra validation/linking, rotating memory bearer/optional cookies | Owner initialization complete; actual Entra link/sign-in and bound session verified; SSM key and HMAC version preserved |
+| Frontend | Path routing, public config, static bridge, keyless upload | Actual Angular publication and owner login verified; 27 deployed asset hashes match |
+| Infrastructure | Five validated roots, protected OIDC workflows | 86 existing managed objects preserved across four private states; all four current full plans have zero changes |
 
-No business data depends on persistent Lambda filesystem state. Two framework-dependent Linux x64 ZIPs use managed `dotnet10`; Skia native assets are ELF. The official AWS runtime supports Stockholm. Local transport tests run the real SDK adapter; real API liveness/denial now executes in AWS; authenticated workloads, image execution and representative cold-start performance remain Phase 4B gates.
+No business data depends on persistent Lambda filesystem state. Two framework-dependent Linux x64 ZIPs use managed `dotnet10`; Skia native assets are ELF. The official AWS runtime supports Stockholm. Local transport tests run the real SDK adapter; actual AWS authentication, persistence, image processing and request durations were observed in Phase 4B/6. Forced new-instance recovery and broader failure-injection tests remain explicitly unverified.
 
 The HTTP API uses Lambda proxy payload v2.0. JSON mutations are bounded at 64 KB. API Gateway's 10 MB limit does not remove Lambda's 6 MB synchronous payload constraint or base64 overhead: the full existing image limit uses direct S3 POST, never a 5 MB JSON/base64 upload through Lambda.
 
 ## Keyless account management
 
-The new public StorageV2 account uses AzAPI 2.14 ARM GET/PUT because AzureRM account Read unconditionally lists and persists account keys, even when Shared Key is disabled. The actual Azure service/SKU remains Standard LRS, North Europe. AzureRM configures the static website through Entra. Only the verified owner has initial `$web` Blob Data Contributor; future CI remains disabled. Existing private state accounts are untouched.
+The new public StorageV2 account uses AzAPI 2.14 ARM GET/PUT because AzureRM account Read unconditionally lists and persists account keys, even when Shared Key is disabled. The actual Azure service/SKU remains Standard LRS, North Europe. AzureRM configures the static website through Entra. The scoped OIDC publisher can upload only the reviewed public assets; plan/apply/publish identities are separate. Existing private state boundaries remain intact.
 
 ## Image workflow
 
@@ -54,8 +54,8 @@ Private retrieval checks current account/ownership and returns an exact-version 
 
 Patients/warnings, calendar, appointment-bound procedures, odontogram, review history/switches, reminders, images, administrator restrictions, Turkish UI, dark mode and mobile navigation remain. Quota tracking stays inactive. Local credentials and data are not promoted to cloud automatically.
 
-The partition serialization/whole-owner projections suit a small academic practice, not a large multi-tenant clinic. No real clinical data, outbound patient notifications or medical interpretation is allowed. Durable-history compaction, live cloud denial tests, real iPhone Safari, real GA4 payload evidence, GitHub environment protection and cost measurements remain release gates.
+The partition serialization/whole-owner projections suit a small academic practice, not a large multi-tenant clinic. No real clinical data, outbound patient notifications or medical interpretation is allowed. Selected live cloud denials, GA4 payload/Realtime, GitHub environment protection and available costs are verified. Durable-history recovery, physical Safari, screen-reader/high-zoom acceptance, advanced failure variants and final course deliverables remain open as classified in Phase 6.
 
-Details: [DynamoDB](DYNAMODB_MIGRATION.md), [authentication](SERVERLESS_AUTHENTICATION.md), [hosting/DNS](STATIC_FRONTEND_DEPLOYMENT.md), [CI/CD](CI_CD_PLAN.md), [costs](COST_ESTIMATE.md), [current verification](PHASE_4A_VERIFICATION.md).
+Details: [DynamoDB](DYNAMODB_MIGRATION.md), [authentication](SERVERLESS_AUTHENTICATION.md), [hosting/DNS](STATIC_FRONTEND_DEPLOYMENT.md), [CI/CD](CI_CD_PLAN.md), [costs](COST_ESTIMATE.md), [public verification summary](../README.md#verification-and-evidence).
 
 Official runtime references: [AWS .NET 10 regional support](https://aws.amazon.com/about-aws/whats-new/2026/01/aws-lambda-dot-net-10/), [ASP.NET Lambda hosting](https://github.com/aws/aws-lambda-dotnet/blob/master/Libraries/src/Amazon.Lambda.AspNetCoreServer.Hosting/README.md), [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html).

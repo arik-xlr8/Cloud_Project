@@ -1,8 +1,8 @@
 # Tooth Fairy UI/UX specification
 
-Phase 3C platform update: the approved product/UI below is preserved. Azure Blob and AWS .NET Lambda/DynamoDB replace the retired F1/Cosmos infrastructure proposal; see [current architecture](ARCHITECTURE.md) and [verification](PHASE_3C_VERIFICATION.md). No application cloud deployment is claimed.
+Phase 3C platform update: the approved product/UI below is preserved. Azure Blob and AWS .NET Lambda/DynamoDB replace the retired F1/Cosmos infrastructure proposal; see [current architecture](ARCHITECTURE.md) and [public verification summary](../README.md#verification-and-evidence). No application cloud deployment is claimed.
 
-Current local specification: **Phase 2.5, December 7, 2026**. This replaces conflicting Phase 1 wireframes and Phase 2 modal/quota behavior. See [verification](PHASE_2_5_VERIFICATION.md) for observed results; cloud authentication/integration remains future work.
+Current local specification: **Phase 2.5, December 7, 2026**. This replaces conflicting Phase 1 wireframes and Phase 2 modal/quota behavior. See [public verification summary](../README.md#verification-and-evidence) for observed results; cloud authentication/integration remains future work.
 
 ## Visual system
 

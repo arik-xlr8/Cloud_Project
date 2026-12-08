@@ -1,10 +1,10 @@
 ## Phase 4A update
 
-[Phase 4A](PHASE_4A_VERIFICATION.md) completed controlled infrastructure provisioning: 36 new Terraform objects, prior 14 preserved, both application drift plans clean. Azure account management uses pinned AzAPI 2.14 alongside AzureRM 5.16/AzureAD 3.10; AWS remains 6.75. Five roots/17 infrastructure tests pass. Phase 4B initialized the existing administrator/HMAC and published Angular. Phase 5 verified protected OIDC plan/apply/publish delivery; neither initialization was repeated.
+[public verification summary](../README.md#verification-and-evidence) completed controlled infrastructure provisioning: 36 new Terraform objects, prior 14 preserved, both application drift plans clean. Azure account management uses pinned AzAPI 2.14 alongside AzureRM 5.16/AzureAD 3.10; AWS remains 6.75. Five roots/17 infrastructure tests pass. Phase 4B initialized the existing administrator/HMAC and published Angular. Phase 5 verified protected OIDC plan/apply/publish delivery; neither initialization was repeated.
 
 # CI/CD and OIDC implementation
 
-Phase 5 is now authorized. The three workflows retain separate quality, read-only plan and approved main release paths. GitHub protected environments and cloud OIDC identities have been created; actual execution evidence is recorded in [Phase 5 verification](PHASE_5_VERIFICATION.md). No permanent cloud credential is added.
+Phase 5 is now authorized. The three workflows retain separate quality, read-only plan and approved main release paths. GitHub protected environments and cloud OIDC identities have been created; actual execution evidence is recorded in [public verification summary](../README.md#verification-and-evidence). No permanent cloud credential is added.
 
 | Workflow | Trigger and present gate | Identity |
 | --- | --- | --- |

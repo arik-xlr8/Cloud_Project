@@ -1,6 +1,6 @@
 # DynamoDB persistence and migration
 
-Phase 3C implemented the production adapter; Phase 4A created `tf-720a0b85-records` in eu-north-1. Actual ACTIVE/PAY_PER_REQUEST/encryption/deletion-protection/100-unit caps and an empty consistent directory COUNT are verified. No local patient records were uploaded. Emulator tests remain distinct from future authenticated AWS durability/concurrency/latency/billing tests. [Current evidence](PHASE_4A_VERIFICATION.md).
+Phase 3C implemented the production adapter; Phase 4A created `tf-720a0b85-records` in eu-north-1. Actual ACTIVE/PAY_PER_REQUEST/encryption/deletion-protection/100-unit caps and an empty consistent directory COUNT are verified. No local patient records were uploaded. Emulator tests remain distinct from future authenticated AWS durability/concurrency/latency/billing tests. [public verification summary](../README.md#verification-and-evidence).
 
 ## Adapter and schema
 

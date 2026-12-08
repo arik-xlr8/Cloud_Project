@@ -2,14 +2,14 @@
 
 ## Current preservation boundary
 
-Phase 4A provisioned the approved application; Phase 4B initialized/published it; Phase 5 added reviewed OIDC/state permissions and verified protected delivery. All four existing state lineages and prior resource IDs remain preserved, with 86 managed objects and zero post-release application drift. Do not rerun bootstrap, migrate state or repeat initialization. [Current evidence](PHASE_5_VERIFICATION.md). Phase 6 and deletion remain unauthorized. The phase-specific inventory/serials below are historical snapshots, not current provisioning instructions.
+Phase 4A provisioned the approved application; Phase 4B initialized/published it; Phase 5 added reviewed OIDC/state permissions and verified protected delivery. All four existing state lineages and prior resource IDs remain preserved, with 86 managed objects and zero post-release application drift. Do not rerun bootstrap, migrate state or repeat initialization. [public verification summary](../README.md#verification-and-evidence). Phase 7 authorizes final preparation; deletion remains unauthorized. The phase-specific inventory/serials below are historical snapshots, not current provisioning instructions.
 
 ## Historical Phase 3C boundary
 
-Alternative B is locally implemented; no application provisioning/deployment/DNS change is authorized. All F1 attempts remain prohibited. Current evidence and superseding cloud design: [Phase 3C report](PHASE_3C_VERIFICATION.md), [architecture](ARCHITECTURE.md), [next sequence](CLOUD_DEPLOYMENT_PLAN.md). Earlier phase-specific descriptions below remain historical context and cannot authorize a retired resource or action.
+Alternative B is locally implemented; no application provisioning/deployment/DNS change is authorized. All F1 attempts remain prohibited. Current evidence and superseding cloud design: [public verification summary](../README.md#verification-and-evidence), [architecture](ARCHITECTURE.md), [next sequence](CLOUD_DEPLOYMENT_PLAN.md). Earlier phase-specific descriptions below remain historical context and cannot authorize a retired resource or action.
 
 
-**Both bootstraps executed in Phase 3B and preserved through Phase 3B.3.** Azure state: tfstate720a0b85 in tf-state-720a0b85, North Europe; AWS: tf-state-720a0b85, eu-north-1. Original migrations, lock-contention/no-drift checks remain historical evidence. Latest real state pulls confirm the same resources/outputs/lineages; serials Azure bootstrap 8, AWS bootstrap 1, Azure application 4 (was 3 before the final failed UK South attempt). Application state still contains only the existing empty RG; AWS application backend remains uninitialized. All F1 attempts are stopped. [Current Turkish report](PHASE_3B_3_VERIFICATION.md); [fallback design and DNS plan](FALLBACK_ARCHITECTURE_PLAN.md). Do not rerun this guide as unattended setup, recreate state or migrate it for the proposed fallback.
+**Both bootstraps executed in Phase 3B and preserved through Phase 3B.3.** Azure state: tfstate720a0b85 in tf-state-720a0b85, North Europe; AWS: tf-state-720a0b85, eu-north-1. Original migrations, lock-contention/no-drift checks remain historical evidence. Latest real state pulls confirm the same resources/outputs/lineages; serials Azure bootstrap 8, AWS bootstrap 1, Azure application 4 (was 3 before the final failed UK South attempt). Application state still contains only the existing empty RG; AWS application backend remains uninitialized. All F1 attempts are stopped. [public verification summary](../README.md#verification-and-evidence); [fallback design and DNS plan](FALLBACK_ARCHITECTURE_PLAN.md). Do not rerun this guide as unattended setup, recreate state or migrate it for the proposed fallback.
 
 Private recovery copies are under ignored, access-restricted `.cache/phase3b/recovery/`. Azure migration retained lineage and increased serial 7 to 8. S3 migration preserved all seven resources and outputs but changed lineage and reset serial 8 to 1. Investigation of Terraform 1.17.3 empty-remote initialization explains that behavior; the **post-migration snapshot is authoritative**. Never force-push the older local lineage. Both migrations exited 0 and both subsequent plans showed no changes. [Terraform remote-state implementation](https://raw.githubusercontent.com/hashicorp/terraform/v1.17.3/internal/states/remote/state.go).
 
@@ -24,7 +24,7 @@ Azure's own temporary Blob lease and S3's conditional native lockfile each cause
 | infra/azure | Remote backend declared | Blob `appstate` container / `application/azure.tfstate` | Application resources and Entra identities |
 | infra/aws | Remote backend declared | S3 `application/aws.tfstate` | Images, Lambda, API, secret metadata and runtime IAM |
 
-Terraform 1.17.3 and the four preserved dependency lock files select AzureRM 5.16.0, AzureAD 3.10.0 and AWS 6.75.0. No commit has been made. Bootstrap and application roots do not read one another's state; transfer only selected non-secret outputs. State may contain sensitive metadata even when no password resource exists.
+Terraform 1.17.3 and the four preserved dependency lock files select AzureRM 5.16.0, AzureAD 3.10.0 and AWS 6.75.0. Source and infrastructure are published; do not rewrite existing state/history. Bootstrap and application roots do not read one another's state; transfer only selected non-secret outputs. State may contain sensitive metadata even when no password resource exists.
 
 Use existing Azure CLI / temporary AWS login locally. Azure provider auto-registration is disabled. Azure Blob authentication uses Entra, never storage keys. S3 uses temporary credentials, encryption, versioning and `use_lockfile=true`; no DynamoDB table. [Azure backend](https://developer.hashicorp.com/terraform/language/backend/azurerm), [S3 backend](https://developer.hashicorp.com/terraform/language/backend/s3).
 
@@ -39,7 +39,7 @@ Run project tools, package-lambda.py and validate-terraform.py. The validator co
 
 ## Bootstrap procedure reference — already completed; do not repeat
 
-1. Clear the [account gates](CLOUD_ACCOUNT_READINESS.md); required provider registration is already complete, recheck account IDs/region/budgets and create ignored `terraform.tfvars` from each root's `.example`. Replace documentation IPs, IDs, suffix and GitHub subject prefix with verified non-secret values. Keep federation false. Do not place a secret in any file.
+1. Clear the [public verification summary](../README.md#verification-and-evidence); required provider registration is already complete, recheck account IDs/region/budgets and create ignored `terraform.tfvars` from each root's `.example`. Replace documentation IPs, IDs, suffix and GitHub subject prefix with verified non-secret values. Keep federation false. Do not place a secret in any file.
 2. For a new authorized bootstrap only, initialize locally and review separate plans. The equivalent reviewed saved-plan operations completed in Phase 3B; current roots already have remote backend overrides. These examples are not a recovery procedure for the existing resources:
 
 ```powershell

@@ -1,6 +1,6 @@
 ## Phase 4B update
 
-[Phase 4A](PHASE_4A_VERIFICATION.md) completed controlled provisioning: 36 new Terraform objects, prior 14 preserved and final drift plans clean. [Phase 4B](PHASE_4B_VERIFICATION.md) closed the Unicode blocker and verified actual local/Microsoft login, AWS persistence/private uploads/event processing. [Phase 5](PHASE_5_VERIFICATION.md) verified consent-gated GA4 ingestion and protected Azure/AWS OIDC delivery. Physical mobile/full-acceptance boundaries remain separate. Do not repeat either initialization.
+[public verification summary](../README.md#verification-and-evidence) completed controlled provisioning: 36 new Terraform objects, prior 14 preserved and final drift plans clean. [public verification summary](../README.md#verification-and-evidence) closed the Unicode blocker and verified actual local/Microsoft login, AWS persistence/private uploads/event processing. [public verification summary](../README.md#verification-and-evidence) verified consent-gated GA4 ingestion and protected Azure/AWS OIDC delivery. Physical mobile/full-acceptance boundaries remain separate. Do not repeat either initialization.
 
 # Project roadmap
 
@@ -17,4 +17,4 @@
 | 6 / further verification and handover | NOT AUTHORIZED: physical Safari/full acceptance, live rollback demonstration, video and delayed billing evidence remain separately tracked |
 | Cleanup | Separate explicit authorization; preserve/recover state and data before any deletion |
 
-Current decision: [PHASE_5_VERIFICATION.md](PHASE_5_VERIFICATION.md). Ordered steps: [CLOUD_DEPLOYMENT_PLAN.md](CLOUD_DEPLOYMENT_PLAN.md). Local tests remain distinct from the named live cloud verification results.
+Current decision: [public verification summary](../README.md#verification-and-evidence). Ordered steps: [CLOUD_DEPLOYMENT_PLAN.md](CLOUD_DEPLOYMENT_PLAN.md). Local tests remain distinct from the named live cloud verification results.
