@@ -1,4 +1,16 @@
-# Repository and infrastructure security: Phase 4A
+# Repository and infrastructure security
+
+## Phase 5 current evidence
+
+The public source is now published under explicit Phase 5 authorization. The final release-candidate scan covers 291 files with zero default-rule Gitleaks findings, zero sensitive candidate paths and zero private account-metadata matches; all five provider locks remain included. All published Git history also passed the default-rule scan. Historical counts below describe earlier phases and do not mean the ignored runtime workspace is secret-free.
+
+Protected main requires PR quality/plan checks. Exact immutable repository/environment OIDC trust is configured with separate Azure/AWS plan, maintenance and publisher identities; no permanent cloud credential was added. Actual PR/main plan, apply and publisher OIDC identities passed. The protected main release and post-release zero-change plans succeeded. Twenty IAM simulations denied out-of-scope application-data/secret reads and destructive state/CI actions; these are policy simulation evidence, not runtime impersonation. HMAC metadata and all four state lineages/existing IDs were preserved.
+
+GA4's actual Google-generated payload passed a pre-transmission inspection with synthetic privacy sentinels. Explicit consent, safe root URL, no application/user ID, denied advertising and disabled automatic page views are implemented; logout resets consent. The empty same-origin analytics document is DOM hygiene, not an origin security boundary. Google still receives normal network/browser metadata. The deployed Google request received HTTP 204 with the inspected allowlisted payload; the owner confirmed app_action/action=dashboard_opened in Realtime. Ten live consent/payload checks passed. The deployed 27 public assets match CI hashes. Exact release evidence is in [Phase 5](PHASE_5_VERIFICATION.md). Earlier scanner exceptions remain visible and unchanged.
+
+## Historical Phase 4A audit
+
+The remaining sections preserve the Phase 4A state at the time of that audit; statements about unpublished source, disabled delivery or uninitialized secrets are historical, superseded by Phase 4B/5 above.
 
 Phase 4A final Gitleaks scanning found **zero matches across 274 publication candidates**, zero sensitive candidate paths, and all five Terraform lockfiles included. The separate original-source ignored-runtime scan covered **1,896 text files with 118 redacted matches**; these include private key/state/historical material and hash/metadata patterns, not 118 distinct live secrets. The workspace is not secret-free. [Current evidence](PHASE_4A_VERIFICATION.md) distinguishes this result from the preserved Phase 3C baseline (273 publication files and 215 matches including copied scan trees). No credential or clinical record is copied into this document. There is no commit/push or Git history to scan.
 

@@ -2,7 +2,7 @@
 
 Turkish orthodontic practice management for a multi-cloud term project. The local application preserves patients and warnings, appointment-bound procedures, odontogram, review history, reminders, private images, administrator controls, dark mode and mobile navigation. Quota tracking remains inactive.
 
-**Phase 4B publication and core AWS workflow are verified:** Angular is live on Azure North Europe and uses the existing AWS Stockholm backend. The owner successfully initialized HMAC and the Unicode administrator; neither was recreated. Real local/Microsoft login, role/owner boundaries, DynamoDB persistence, private S3 upload and event-triggered Lambda thumbnails passed. The owner explicitly linked Microsoft to the existing administrator; two synthetic test accounts were retained inactive. Physical iPhone Safari and other explicitly listed acceptance checks remain open in the report. Phase 5 GA4 and protected OIDC delivery are now authorized and in progress; Phase 6 is not authorized.
+**Phase 4B publication and core AWS workflow are verified:** Angular is live on Azure North Europe and uses the existing AWS Stockholm backend. The owner successfully initialized HMAC and the Unicode administrator; neither was recreated. Real local/Microsoft login, role/owner boundaries, DynamoDB persistence, private S3 upload and event-triggered Lambda thumbnails passed. The owner explicitly linked Microsoft to the existing administrator; two synthetic test accounts were retained inactive. Physical iPhone Safari and other explicitly listed acceptance checks remain open in the report. Phase 5 is VERIFIED: real GA4 collection and owner-confirmed Realtime ingestion, protected PR plans, and a successful main release using separate temporary Azure/AWS OIDC identities. Phase 6 is not authorized.
 
 [Current Turkish verification](docs/PHASE_5_VERIFICATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Requirements](docs/REQUIREMENTS_TRACEABILITY.md) · [Costs](docs/COST_ESTIMATE.md)
 
@@ -63,11 +63,11 @@ Stop manual local servers before `./scripts/Validate.ps1`; browser tests start i
 | infra/bootstrap/ | Existing Azure/AWS remote-state definitions |
 | infra/azure/, infra/aws/ | Provisioned application infrastructure, private remote state |
 | infra/edge/, functions/edge/ | Optional Cloudflare static HTTPS proxy |
-| scripts/, tests/e2e/ | Local verification and disabled future deployment helpers |
+| scripts/, tests/e2e/ | Local verification and protected cloud delivery helpers |
 | .github/workflows/ | Local quality; gated OIDC plan/apply/publish workflows |
 
 ## Documentation
 
 [Product requirements](docs/PRODUCT_REQUIREMENTS.md), [data model](docs/DATA_MODEL.md), [API contracts](docs/API_CONTRACT.md), [UI specification](docs/UI_UX_SPECIFICATION.md), [acceptance criteria](docs/ACCEPTANCE_CRITERIA.md), [DynamoDB migration](docs/DYNAMODB_MIGRATION.md), [serverless authentication](docs/SERVERLESS_AUTHENTICATION.md), [static hosting/DNS](docs/STATIC_FRONTEND_DEPLOYMENT.md), [security](docs/SECURITY_DESIGN.md), [CI/CD](docs/CI_CD_PLAN.md), [provisioning sequence](docs/CLOUD_DEPLOYMENT_PLAN.md), [bootstrap](docs/TERRAFORM_BOOTSTRAP_GUIDE.md), [analytics](docs/ANALYTICS_PLAN.md), [toolchain](docs/TOOLCHAIN.md), [roadmap](docs/PROJECT_ROADMAP.md).
 
-Earlier PHASE verification evidence is preserved; real account associations in public copies were redacted for secure publication. Original SVG assets and [Skia notices](docs/licenses/SkiaSharp-LICENSE.txt) are retained. Demonstration video, live GA4 evidence and actual application billing are pending; no fabricated link or cloud completion claim is supplied.
+Earlier PHASE verification evidence is preserved; real account associations in public copies were redacted for secure publication. Original SVG assets and [Skia notices](docs/licenses/SkiaSharp-LICENSE.txt) are retained. The deployed application is commit `4b12440cb976e57271f675d68647a73af715df3d`; subsequent documentation commits do not redeploy it. Demonstration video, physical Safari/full acceptance, live rollback demonstration and actual application billing remain outside the verified Phase 5 result.
